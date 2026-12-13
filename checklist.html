@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قائمة التحقق | حصتي على البطاقة</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#e9ecec}
+.page{max-width:880px;margin:16px auto;background:#fff;padding:22px 26px 28px;border-radius:6px}
+.hd{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:10px;border-bottom:3px double var(--teal);padding-bottom:10px;font-size:14px;line-height:1.7}
+.hd .r{font-weight:700}
+.hd img{width:110px;justify-self:center}
+.hd .l{text-align:left}
+h1{font-size:26px;color:var(--teal-d);text-align:center;margin:14px 0 2px}
+.sub{text-align:center;color:var(--mute);font-size:14px;margin:0 0 12px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px;margin:10px 0 14px}
+.info label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
+.info input{min-height:40px;border:0;border-bottom:1.5px solid var(--line);font-size:16px;color:var(--ink);background:transparent;padding:0 2px}
+.how{background:#f2f7f6;border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+.meter{font-weight:700;color:var(--teal-d);font-size:18px}
+.meter b{font-size:26px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hd">
+    <div class="r">المملكة العربية السعودية<br>وزارة التعليم<br><span id="eduAdmin"></span><br>الشؤون التعليمية – قسم الإشراف التربوي</div>
+    <img src="moe-logo.png" alt="شعار وزارة التعليم">
+    <div class="l">الرقم: ………<br>التاريخ: ……/……/……١٤هـ<br>المرفقات: ………</div>
+  </header>
+
+  <h1>قائمة التحقق: حصتي على البطاقة</h1>
+  <p class="sub">البنود السبعة عشر لبطاقة رصد الملاحظة الصفية (هيئة تقويم التعليم والتدريب) تحت مؤشراتها الاثني عشر</p>
+
+  <div class="info">
+    <label>اسم المعلم<input id="f_name"></label>
+    <label>المدرسة<input id="f_school" list="schools"></label>
+    <label>المادة والصف<input id="f_sub"></label>
+    <label>موضوع الدرس<input id="f_topic"></label>
+    <label>التاريخ<input id="f_date" placeholder="……/……/……١٤هـ"></label>
+  </div>
+  <datalist id="schools"></datalist>
+
+  <p class="how"><b>طريقة الاستخدام:</b> مرّ على القائمة عند تحضير الدرس، ثم راجعها بعد الحصة. يتحقق البند عند تحقق كل ما تحته. البند الذي لم يتحقق يصبح هدفك في الحصة التالية.</p>
+
+  <div class="tools no-print">
+    <span class="meter">حققت <b id="cnt">٠</b> من ١٧ بنداً</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="clear" type="button">مسح الإشارات</button>
+      <button class="btn" id="print" type="button">طباعة / حفظ PDF</button>
+    </span>
+  </div>
+
+  <style>
+  .ind{margin-top:14px;break-inside:avoid}
+  .ind h2{font-size:15.5px;background:var(--teal);color:#fff;padding:6px 12px;border-radius:6px 6px 0 0;margin:0}
+  .it{display:grid;grid-template-columns:36px minmax(0,1fr) 34px;gap:10px;border:1px solid var(--line);border-top:0;padding:9px 12px;align-items:start}
+  .it .no{width:30px;height:30px;border-radius:50%;background:#e3efee;color:var(--teal-d);display:grid;place-items:center;font-weight:700}
+  .it.done .no{background:var(--g);color:#fff}
+  .it .nm{font-weight:700;font-size:16px}
+  .it ul{list-style:none;margin:4px 0 0;padding:0}
+  .it li label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer;padding:2px 0}
+  .it li input{width:19px;height:19px;margin-top:4px;flex:none;accent-color:var(--g)}
+  .it .ok{width:30px;height:30px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700}
+  .it.done .ok{background:var(--g);border-color:var(--g)}
+  </style>
+  <div id="list"></div>
+
+  <style>
+  .end{margin-top:16px;border:2px solid var(--teal);border-radius:10px;padding:12px 14px;display:grid;gap:10px;break-inside:avoid}
+  .end label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+  .end input{flex:1;min-width:160px;min-height:38px;border:0;border-bottom:1.5px solid var(--line);font-size:16px}
+  footer.ft{margin-top:18px;border-top:1px solid var(--line);padding-top:8px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  @page{size:A4;margin:12mm 12mm 14mm;@bottom-left{content:"صفحة " counter(page);font-size:10px;color:#666}}
+  @media print{
+    body{background:#fff}.page{margin:0;padding:0;max-width:none;border-radius:0}
+    .no-print{display:none!important}
+    .it li input{accent-color:#000}
+    .ind h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .it.done .no,.it.done .ok,.it .no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:13px;line-height:1.4}
+    .hd{font-size:11.5px;line-height:1.5;padding-bottom:6px}.hd img{width:80px}
+    h1{font-size:19px;margin:8px 0 0}.sub{font-size:11px;margin-bottom:4px}
+    .info{gap:2px 12px;margin:4px 0 6px}.info label{font-size:10.5px}.info input{min-height:24px;font-size:12px}
+    .how{font-size:11px;padding:6px 10px;margin-bottom:4px}
+    .ind{margin-top:6px}.ind h2{font-size:12px;padding:3px 10px}
+    .it{grid-template-columns:24px minmax(0,1fr) 22px;gap:6px;padding:4px 8px}
+    .it .no,.it .ok{width:20px;height:20px;font-size:11px}
+    .it .nm{font-size:12.5px}.it ul{margin:1px 0 0;display:flex;flex-wrap:wrap;gap:0 16px}
+    .it li label{font-size:11.5px;padding:0;gap:5px}.it li input{width:13px;height:13px;margin-top:2px}
+    .end{margin-top:8px;padding:6px 10px;gap:4px}.end label{font-size:12px}.end input{min-height:22px;font-size:12px}
+    footer.ft{margin-top:8px;font-size:10.5px}
+  }
+  </style>
+  <div class="end">
+    <label>حصتي اليوم حققت <input id="f_got" style="flex:0 0 70px;text-align:center"> من ١٧ بنداً</label>
+    <label>البند الذي أركّز عليه في حصتي القادمة: <input id="f_next"></label>
+  </div>
+
+  <footer class="ft">
+    <span><span id="prov"></span> – مقدم خدمات دعم التميز المدرسي</span>
+    <span id="ftSchool">[اسم المدرسة]</span>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const C = window.LIQAA_CONFIG, D = window.LIQAA_DATA;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+$("#eduAdmin").textContent = C.EDU_ADMIN;
+$("#prov").textContent = C.PROVIDER;
+$("#schools").innerHTML = C.SCHOOLS.map(s => `<option value="${esc(s)}">`).join("");
+
+$("#list").innerHTML = D.INDICATORS.map(g => `<section class="ind"><h2>المؤشر (${g.c}): ${g.t}</h2>${g.items.map(n => `
+  <div class="it" data-n="${n}"><span class="no">${toAr(n)}</span>
+  <div><div class="nm">${D.ITEMS[n].n}</div><ul>${D.ITEMS[n].c.map((c, i) => `<li><label><input type="checkbox" data-k="${n}-${i}"><span>${c}</span></label></li>`).join("")}</ul></div>
+  <span class="ok" aria-hidden="true">✓</span></div>`).join("")}</section>`).join("");
+
+const KEY = "liqaa_checklist";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+document.querySelectorAll("input[data-k]").forEach(i => { i.checked = !!(saved.c || {})[i.dataset.k]; });
+["f_name","f_school","f_sub","f_topic","f_date","f_next"].forEach(id => { if (saved[id]) $("#" + id).value = saved[id]; });
+
+function update() {
+  let got = 0;
+  document.querySelectorAll(".it").forEach(it => {
+    const bx = it.querySelectorAll("input"), all = [...bx].every(b => b.checked);
+    it.classList.toggle("done", all); if (all) got++;
+  });
+  $("#cnt").textContent = toAr(got);
+  $("#f_got").value = toAr(got);
+  $("#ftSchool").textContent = $("#f_school").value || "[اسم المدرسة]";
+}
+function save() {
+  const c = {}; document.querySelectorAll("input[data-k]").forEach(i => { if (i.checked) c[i.dataset.k] = 1; });
+  const o = { c }; ["f_name","f_school","f_sub","f_topic","f_date","f_next"].forEach(id => o[id] = $("#" + id).value);
+  try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+}
+document.addEventListener("input", () => { update(); save(); });
+$("#clear").addEventListener("click", () => { document.querySelectorAll("input[data-k]").forEach(i => i.checked = false); $("#f_next").value = ""; update(); save(); });
+$("#print").addEventListener("click", () => window.print());
+update();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصتي على البطاقة | شاشة العرض</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--teal-d);color:#fff;min-height:100vh}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 24px;background:var(--teal)}
+.bar img{width:64px;background:#fff;border-radius:10px;padding:4px}
+.bar h1{font-size:28px;margin:0}
+.bar .sp{flex:1}
+.bar select,.seg button{min-height:44px;border-radius:10px;border:0;padding:0 12px;font-size:16px}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;color:#fff}
+.seg button[aria-pressed=true]{background:#fff;color:var(--teal-d);font-weight:700}
+.cnt{font-size:16px;opacity:.9}.cnt b{font-size:30px;color:#ffd9cc}
+.icon{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <img src="moe-logo.png" alt="شعار وزارة التعليم">
+  <h1>حصتي على البطاقة</h1>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="المرحلة">
+    <button type="button" data-ph="pre" aria-pressed="true">القبلي</button>
+    <button type="button" data-ph="post" aria-pressed="false">البعدي</button>
+    <button type="button" data-ph="cmp" aria-pressed="false">المقارنة</button>
+  </div>
+  <select id="school" aria-label="المدرسة"><option value="">كل المدارس</option></select>
+  <span class="cnt"><b id="n">٠</b> استجابة</span>
+  <button class="icon" id="fs" type="button">ملء الشاشة</button>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;padding:22px 24px;max-width:1500px;margin:auto}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;color:var(--ink);border-radius:18px;padding:20px 22px}
+.panel h2{font-size:24px;color:var(--teal-d)}
+.qr{text-align:center}
+.qr #qr{display:grid;place-items:center;background:#fff;padding:12px;border-radius:14px;margin:8px auto}
+.qr #qr svg{display:block;margin:auto}
+.qr .url{font-size:14px;color:var(--mute);word-break:break-all;direction:ltr}
+.qr .ph{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:20px;padding:4px 14px;margin-bottom:6px}
+.empty{color:var(--mute);font-size:18px;padding:30px 0;text-align:center}
+.demo{font-size:13px;color:var(--accent);margin:0}
+</style>
+<div class="wrap">
+<div style="display:grid;gap:22px">
+  <section class="panel">
+    <h2 id="axTitle">أين أقف؟ — تقدير القاعة الذاتي</h2>
+    <p class="demo" id="demoLbl" hidden>بيانات تجريبية للمعاينة فقط</p>
+    <style>
+    .ax{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;margin:12px 0}
+    .ax .t{font-weight:700;font-size:19px}
+    .stk{display:flex;height:42px;border-radius:10px;overflow:hidden;background:#eef1f1}
+    .stk span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;transition:width .5s}
+    .cmp{display:grid;gap:4px}
+    .cmp .row{display:grid;grid-template-columns:58px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:15px}
+    .cmp .b{height:22px;border-radius:6px;background:#eef1f1;overflow:hidden}
+    .cmp .b i{display:block;height:100%;background:var(--g);transition:width .5s}
+    .cmp .b.pre i{background:#8fbfa3}
+    .up{color:var(--g);font-weight:700}.dn{color:var(--r);font-weight:700}
+    .key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+    .key i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-left:6px}
+    @media(max-width:600px){.ax{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <div id="axes"><p class="empty">لا توجد استجابات بعد. اطلب من المعلمين مسح الرمز.</p></div>
+    <div class="key" id="key"><span><i style="background:var(--g)"></i>أطبّقه دائماً</span><span><i style="background:var(--y)"></i>أحياناً</span><span><i style="background:var(--r)"></i>نادراً</span></div>
+  </section>
+
+  <style>
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .hb{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:4px 10px;align-items:center;margin:8px 0}
+  .hb .nm{grid-column:1/-1;font-size:16px}
+  .hb .b{height:20px;border-radius:6px;background:#eef1f1;overflow:hidden}
+  .hb .b i{display:block;height:100%;background:var(--teal);transition:width .5s}
+  .hb .v{font-weight:700;color:var(--teal-d);text-align:left}
+  .hb.top .b i{background:var(--accent)}
+  </style>
+  <div class="two" id="lower">
+    <section class="panel"><h2>«أي بند؟» — ترتيب المدارس</h2><p class="lbl" style="margin-top:-6px">متوسط الإجابات الصحيحة من ٥</p><div id="rank"><p class="empty">—</p></div></section>
+    <section class="panel"><h2>البنود الأصعب في القاعة</h2><p class="lbl" style="margin-top:-6px">أكثر خمسة بنود اختياراً</p><div id="hard"><p class="empty">—</p></div></section>
+    <section class="panel" id="ratePanel" hidden style="grid-column:1/-1"><h2>تقييم الجلسة</h2><p class="lbl" style="margin-top:-6px">متوسط التقييم من ٥ · <span id="rateN">٠</span> تقييم</p><div id="rate"><p class="empty">—</p></div></section>
+  </div>
+</div>
+
+<aside class="panel qr">
+  <span class="ph" id="qrPh">النشاط القبلي</span>
+  <h2>امسح الرمز وابدأ</h2>
+  <div id="qr"></div>
+  <p class="url" id="url"></p>
+  <p class="lbl" id="status"></p>
+  <button class="btn ghost" id="demo" type="button" hidden>معاينة ببيانات تجريبية</button>
+</aside>
+</div>
+
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const C = window.LIQAA_CONFIG, D = window.LIQAA_DATA;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+
+let rows = [], view = "pre", demo = false;
+
+$("#school").innerHTML += C.SCHOOLS.map(s => `<option>${esc(s)}</option>`).join("");
+
+// الرمز
+const base = location.href.replace(/[^/]*([?#].*)?$/, "");
+function drawQR() {
+  const url = base + "index.html" + (view === "post" ? "?p=post" : "");
+  $("#qr").innerHTML = "";
+  if (window.qrcode) {
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    $("#qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    const svg = $("#qr svg"); if (svg) { svg.style.width = "100%"; svg.style.maxWidth = "300px"; svg.style.height = "auto"; }
+  } else $("#qr").textContent = "تعذّر تحميل مولّد الرمز؛ استخدم الرابط أدناه.";
+  $("#url").textContent = url;
+  $("#qrPh").textContent = view === "post" ? "التقييم الختامي" : "النشاط القبلي";
+}
+
+document.querySelector(".seg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-ph]"); if (!b) return;
+  view = b.dataset.ph;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  drawQR(); render();
+});
+$("#school").addEventListener("change", render);
+$("#fs").addEventListener("click", () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.())?.catch?.(() => {}); });
+
+function axisStats(list) {
+  return D.AXES.map(a => {
+    const c = [0, 0, 0]; let t = 0;
+    list.forEach(r => { const v = r.axes && r.axes[a.k]; if (v === 0 || v === 1 || v === 2) { c[v]++; t++; } });
+    return { a, g: pct(c[2], t), y: pct(c[1], t), r: t ? 100 - pct(c[2], t) - pct(c[1], t) : 0, t };
+  });
+}
+
+function syncSchools() {
+  const sel = $("#school"), have = new Set([...sel.options].map(o => o.value));
+  [...new Set(rows.map(r => r.school))].filter(s => s && !have.has(s)).forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o); });
+}
+function render() {
+  syncSchools();
+  const sc = $("#school").value;
+  const mine = rows.filter(r => !sc || r.school === sc);
+  const pre = mine.filter(r => r.phase === "pre"), post = mine.filter(r => r.phase === "post");
+  const cur = view === "post" ? post : pre;
+  $("#n").textContent = toAr(view === "cmp" ? pre.length + post.length : cur.length);
+  $("#demoLbl").hidden = !demo;
+  $("#key").hidden = view === "cmp";
+  $("#axTitle").textContent = view === "cmp" ? "التغيّر بين القبلي والبعدي — نسبة «أطبّقه دائماً»" : (view === "post" ? "أين أقف الآن؟ — التقدير البعدي" : "أين أقف؟ — تقدير القاعة الذاتي");
+
+  if (view === "cmp") {
+    if (!pre.length && !post.length) { $("#axes").innerHTML = '<p class="empty">لا توجد استجابات بعد.</p>'; }
+    else {
+      const A = axisStats(pre), B = axisStats(post);
+      $("#axes").innerHTML = A.map((x, i) => {
+        const d = B[i].g - x.g, cls = d > 0 ? "up" : d < 0 ? "dn" : "";
+        return `<div class="ax"><div class="t">${x.a.t}</div><div class="cmp">
+          <div class="row"><span>القبلي</span><div class="b pre"><i style="width:${x.g}%"></i></div><span>${toAr(x.g)}٪</span></div>
+          <div class="row"><span>البعدي</span><div class="b"><i style="width:${B[i].g}%"></i></div><span>${toAr(B[i].g)}٪ <span class="${cls}">${d > 0 ? "▲" : d < 0 ? "▼" : ""}${d ? toAr(Math.abs(d)) : ""}</span></span></div>
+        </div></div>`;
+      }).join("");
+    }
+  } else if (!cur.length) {
+    $("#axes").innerHTML = '<p class="empty">لا توجد استجابات بعد. اطلب من المعلمين مسح الرمز.</p>';
+  } else {
+    $("#axes").innerHTML = axisStats(cur).map(x => `<div class="ax"><div class="t">${x.a.t}</div><div class="stk">
+      <span style="width:${x.g}%;background:var(--g)">${x.g >= 8 ? toAr(x.g) + "٪" : ""}</span>
+      <span style="width:${x.y}%;background:var(--y)">${x.y >= 8 ? toAr(x.y) + "٪" : ""}</span>
+      <span style="width:${x.r}%;background:var(--r)">${x.r >= 8 ? toAr(x.r) + "٪" : ""}</span></div></div>`).join("");
+  }
+
+  // ترتيب المدارس (القبلي فقط، كل المدارس)
+  const allPre = rows.filter(r => r.phase === "pre" && typeof r.score === "number");
+  const by = {};
+  allPre.forEach(r => { (by[r.school] = by[r.school] || []).push(r.score); });
+  const rk = Object.keys(by).map(s => ({ s, avg: by[s].reduce((a, b) => a + b, 0) / by[s].length, n: by[s].length })).sort((a, b) => b.avg - a.avg);
+  $("#rank").innerHTML = rk.length ? rk.map((x, i) => `<div class="hb ${i === 0 ? "top" : ""}"><span class="nm">${i === 0 ? "🏆 " : ""}${esc(x.s)} <span class="lbl">(${toAr(x.n)})</span></span><div class="b"><i style="width:${x.avg * 20}%"></i></div><span class="v">${toAr(x.avg.toFixed(1))}</span></div>`).join("") : '<p class="empty">—</p>';
+
+  // تقييم الجلسة
+  const RL = [["clarity","وضوح الفكرة والمحتوى"],["useful","فائدة الأنشطة"],["apply","سهولة التطبيق"],["org","التنظيم وإدارة الوقت"]];
+  const rated = post.filter(r => r.rating && Object.keys(r.rating).length);
+  $("#ratePanel").hidden = view === "pre";
+  $("#rateN").textContent = toAr(rated.length);
+  if (rated.length) {
+    const avg = k => { const v = rated.map(r => r.rating[k]).filter(x => x >= 1); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+    const all = RL.map(x => avg(x[0])), tot = all.reduce((a, b) => a + b, 0) / all.length;
+    $("#rate").innerHTML = `<div class="hb top"><span class="nm"><b>التقييم العام</b></span><div class="b"><i style="width:${tot * 20}%"></i></div><span class="v">${toAr(tot.toFixed(1))}</span></div>` +
+      RL.map((x, i) => `<div class="hb"><span class="nm">${x[1]}</span><div class="b"><i style="width:${all[i] * 20}%"></i></div><span class="v">${toAr(all[i].toFixed(1))}</span></div>`).join("");
+  } else $("#rate").innerHTML = '<p class="empty">لم تصل تقييمات بعد.</p>';
+
+  // البنود الأصعب
+  const hc = {}; let ht = 0;
+  pre.forEach(r => { if (r.hard) { hc[r.hard] = (hc[r.hard] || 0) + 1; ht++; } });
+  const top = Object.keys(hc).sort((a, b) => hc[b] - hc[a]).slice(0, 5);
+  $("#hard").innerHTML = top.length ? top.map((n, i) => `<div class="hb ${i === 0 ? "top" : ""}"><span class="nm"><b>${toAr(n)}.</b> ${esc(D.ITEMS[n] ? D.ITEMS[n].n : "")}</span><div class="b"><i style="width:${pct(hc[n], ht)}%"></i></div><span class="v">${toAr(pct(hc[n], ht))}٪</span></div>`).join("") : '<p class="empty">—</p>';
+}
+
+// القراءة الدورية
+async function load() {
+  if (demo || !C.SCRIPT_URL) return;
+  try {
+    const r = await fetch(C.SCRIPT_URL + "?t=" + Date.now());
+    const j = await r.json();
+    if (j && j.ok && Array.isArray(j.rows)) { rows = j.rows; render(); $("#status").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA"); }
+  } catch (e) { $("#status").textContent = "تعذّر الاتصال بجدول الحفظ؛ تُعاد المحاولة تلقائياً."; }
+}
+
+// بيانات تجريبية للمعاينة قبل الربط
+function makeDemo() {
+  const out = [], pick = w => { const x = Math.random(); return x < w[0] ? 2 : x < w[0] + w[1] ? 1 : 0; };
+  const hardW = [10, 10, 9, 9, 16, 15, 6, 3, 12];
+  (C.SCHOOLS.length ? C.SCHOOLS : ["المدرسة أ","المدرسة ب","المدرسة ج"]).forEach(s => {
+    for (let i = 0; i < 6 + Math.floor(Math.random() * 5); i++) {
+      const axes = {}; D.AXES.forEach((a, j) => axes[a.k] = pick(j === 2 || j === 3 ? [.2, .45] : [.45, .4]));
+      out.push({ phase: "pre", school: s, axes, score: 1 + Math.floor(Math.random() * 5), hard: hardW[Math.floor(Math.random() * hardW.length)] });
+      const ax2 = {}; D.AXES.forEach((a, j) => ax2[a.k] = pick(j === 2 || j === 3 ? [.45, .4] : [.6, .3]));
+      out.push({ phase: "post", school: s, axes: ax2, score: null, hard: null, rating: { clarity: 4 + (Math.random() < .6 ? 1 : 0), useful: 3 + Math.floor(Math.random() * 3), apply: 4 + (Math.random() < .4 ? 1 : 0), org: 3 + Math.floor(Math.random() * 3) } });
+    }
+  });
+  return out;
+}
+$("#demo").addEventListener("click", () => { demo = !demo; rows = demo ? makeDemo() : []; $("#demo").textContent = demo ? "إيقاف المعاينة" : "معاينة ببيانات تجريبية"; render(); });
+
+drawQR(); render();
+if (C.SCRIPT_URL) { load(); setInterval(load, Math.max(3, C.REFRESH_SECONDS) * 1000); }
+else { $("#status").textContent = "وضع التجربة: أضف رابط الحفظ في ملف config.js."; $("#demo").hidden = false; }
+}
+</script>
+</body>
+</html>

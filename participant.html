@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصتي على البطاقة | صفحة المشارك</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--deep:#082f33;--sand2:#f3e6c9;--goldx:#d8b67a}
+body{background:var(--sand);padding-bottom:84px}
+header.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px 14px}
+header.top .in{max-width:640px;margin:auto;display:flex;align-items:center;gap:10px}
+header.top img{width:44px;background:#fff;border-radius:8px;padding:3px}
+header.top b{font-size:18px;display:block;line-height:1.2}
+header.top small{font-size:13px;color:#cfe2e0}
+.live{margin-inline-start:auto;font-size:13px;border-radius:20px;padding:4px 10px;background:rgba(255,255,255,.12);border:0;color:#fff;min-height:34px}
+.live.on{background:var(--g)}
+.track{display:flex;gap:4px;max-width:640px;margin:8px auto 0}
+.track i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
+.track i.on{background:var(--goldx)}
+main{max-width:640px;margin:auto;padding:16px}
+.view{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kick{color:var(--teal);font-weight:700;font-size:15px}
+h1{font-size:27px;color:var(--deep);margin:4px 0 10px}
+.idea{background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:700}
+.idea span{display:inline-block;background:var(--goldx);color:var(--deep);border-radius:8px;padding:1px 10px;margin-inline-end:8px;font-size:14px}
+.do{background:var(--accent)}.do span{background:#fff;color:var(--accent)}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 0 var(--line)}
+.card h3{font-size:19px;color:var(--deep);margin:0 0 6px}
+.card p{margin:0;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#fff;border-radius:12px;padding:10px 12px}
+.list li b{width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--goldx);display:grid;place-items:center;font-size:16px}
+.chk label{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:12px;margin:6px 0;font-size:17px}
+.chk input{width:22px;height:22px;accent-color:var(--g)}
+.fld{margin:10px 0}
+.fld label{display:block;font-weight:700;margin-bottom:4px;font-size:16px}
+.fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff}
+.fld textarea{min-height:70px;resize:vertical}
+.pair{background:#fff;border-radius:14px;padding:12px;margin:10px 0}
+.pair .n{font-weight:800;color:var(--teal)}
+.go{width:100%;margin-top:10px;text-decoration:none}
+.saved{font-size:13px;color:var(--g);min-height:18px}
+.prompt{background:#fff;border:2px solid var(--deep);border-radius:14px;padding:14px;font-size:15.5px;line-height:1.7;white-space:pre-wrap;user-select:text}
+.ex{display:grid;gap:8px}
+.ex div{border-radius:12px;padding:12px 14px}
+.ex .a{background:#fff}.ex .z{background:var(--deep);color:#fff}
+.ex b{display:block;font-size:13px;opacity:.8}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.nums div{background:#fff;border-radius:14px;padding:12px 6px}
+.nums b{display:block;font-size:34px;color:var(--deep);line-height:1}
+.ax{background:#fff;border-radius:12px;padding:12px;margin:8px 0}
+.ax h3{margin:0 0 4px;font-size:18px;color:var(--deep)}
+.ax.hot{border:2px solid var(--accent)}
+.its{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.its span{min-width:30px;height:30px;border-radius:8px;background:var(--deep);color:var(--goldx);display:grid;place-items:center;font-size:14px;font-weight:800;padding:0 6px}
+.hot .its span{background:var(--accent);color:#fff}
+nav.bot{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 14px}
+nav.bot .in{max-width:640px;margin:auto;display:flex;gap:10px;align-items:center}
+nav.bot .btn{flex:1;min-height:46px}
+nav.bot .pg{font-size:14px;color:var(--mute);min-width:56px;text-align:center}
+.back{display:none;width:100%;margin-bottom:8px}
+.back.on{display:flex}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="moe-logo.png" alt="شعار وزارة التعليم">
+  <div><b>حصتي على البطاقة</b><small id="stage">صفحة المشارك</small></div>
+  <button class="live" id="live" type="button">جارٍ الاتصال…</button>
+</div><div class="track" id="track"></div></header>
+
+<main>
+  <button class="btn ghost back" id="back" type="button">انتقل العرض: اضغط للعودة إلى الشريحة الحالية</button>
+  <div id="view"></div>
+</main>
+
+<nav class="bot"><div class="in">
+  <button class="btn ghost" id="prev" type="button">السابق</button>
+  <span class="pg" id="pg"></span>
+  <button class="btn ghost" id="next" type="button">التالي</button>
+</div></nav>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const C = window.LIQAA_CONFIG || {}, D = window.LIQAA_DATA;
+const $ = s => document.querySelector(s);
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const idea = t => `<div class="idea"><span>الفكرة</span>${t}</div>`;
+const todo = t => `<div class="idea do"><span>دورك الآن</span>${t}</div>`;
+
+// الحفظ المحلي لما يكتبه المعلم
+let store = {};
+try { store = JSON.parse(localStorage.getItem("liqaa_part") || "{}") || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem("liqaa_part", JSON.stringify(store)); } catch (e) {} };
+const fld = (k, label, ph = "", area = false) => `<div class="fld"><label for="f_${k}">${label}</label>${area
+  ? `<textarea id="f_${k}" data-k="${k}" placeholder="${ph}">${esc(store[k] || "")}</textarea>`
+  : `<input id="f_${k}" data-k="${k}" placeholder="${ph}" value="${esc(store[k] || "")}">`}</div>`;
+
+const STAGES = ["الافتتاح", "أين أقف؟", "البطاقة", "سؤال لماذا", "القراءة والرقم", "درسي في بطاقة", "قبل أن تغادر"];
+
+const PROMPT = () => `أنت خبير في تخطيط الدروس وفق بطاقة الملاحظة الصفية. أرفقت لك صورة درس ${store.p_lesson || "[اسم الدرس]"} من مادة ${store.p_subject || "[المادة]"} للصف ${store.p_grade || "[الصف]"}، ومدة الحصة ٤٥ دقيقة.
+خطط لي الدرس كاملاً في جدول زمني يتضمن:
+١. هدف الدرس بصياغة قابلة للقياس.
+٢. تهيئة بسؤالين يربطان بالتعلم السابق ويكشفان مستوى الطلاب.
+٣. استراتيجية تعلم نشط مسمّاة، لكل طالب فيها دور.
+٤. ثلاثة أسئلة تفكير عليا (تحليل، وحكم ورأي، وإبداع) مع الإجابة المتوقعة.
+٥. نشاط قرائي ونشاط عددي مرتبطان بالدرس، مدة كل منهما دقيقتان.
+٦. ربط الدرس بحياة الطالب، وأداة رقمية يستخدمها الطالب نفسه.
+٧. تقويم ختامي بثلاثة مستويات (أساسي، ومتوسط، ومتقدم) مع تقويم ذاتي.
+٨. عبارات تغذية راجعة تقترح التحسين.
+٩. نشاط دعم للطلاب المتعثرين، ونشاط إثرائي للمتميزين.
+وزّع الوقت: تهيئة ٥ دقائق، تنفيذ ٢٥ دقيقة، تقويم وتغذية راجعة ١٠ دقائق، ختام ٥ دقائق. اكتب الخطة بلغة واضحة مختصرة، واجعلها من محتوى الصورة فقط.`;
+
+const HEXA = [["h1","١. الهدف مكتوب","ماذا سيتعلم الطالب؟ (قابل للقياس)"],["h2","٢. بداية تكشف المستوى","سؤالان عن الدرس السابق"],["h3","٣. نشاط يشارك فيه الجميع","اسم الاستراتيجية ودور كل طالب"],["h4","٤. سؤال «لماذا»","سؤال تفكير عليا من الدرس"],["h5","٥. قراءة ورقم","نشاط قرائي ونشاط عددي"],["h6","٦. تقويم بمستويات","أساسي / متوسط / متقدم + تعليق يقترح التحسين"]];
+
+const AXES = [["هل خططت جيداً؟","الهدف مكتوب، والاستراتيجية تخدمه، والوقت موزّع",[2,4,5]],["هل شارك الجميع؟","فرص متساوية، وتنويع يناسب كل طالب، وتحفيز",[1,3,6,13,14]],["هل فكّر الطالب؟","سؤال «لماذا» و«ماذا لو»، وربط بحياته",[8,10],1],["هل قرأ وحسب؟","قراءة وكتابة ونشاط عددي في الدرس",[9],1],["هل استخدم التقنية؟","أداة رقمية يستعملها الطالب نفسه",[7,12]],["هل عرفت مستواه؟","تقويم متنوع بمستويات، وتعليق يحسّن أداءه، ومناخ آمن",[11,15,16,17],1]];
+
+const SLIDES = [
+ { id: "cover", s: 0, h: () => `<span class="kick">لقاء تطويري تطبيقي للمعلمين</span><h1>أهلاً بك في «حصتي على البطاقة»</h1>
+   <p>هذه صفحتك طوال اللقاء. تنتقل تلقائياً مع شرائح العرض، ومنها تحل الأنشطة وتحفظ ما تكتبه على جوالك.</p>${idea("كيف أقدّم حصة تحقق بنود بطاقة الملاحظة الصفية؟")}` },
+ { id: "req", s: 0, h: () => `<span class="kick">قبل أن نبدأ</span><h1>ما نحتاجه منك</h1>
+   <div class="chk">${[["b1","كتابي المدرسي مفتوح على درسي القادم"],["b2","جوالي متصل بالإنترنت"],["b3","قلم"]].map(x => `<label><input type="checkbox" data-c="${x[0]}" ${store[x[0]] ? "checked" : ""}>${x[1]}</label>`).join("")}</div>
+   <div class="card"><h3>الورشة ليست لقاءً منفصلاً</h3><ol class="list" style="margin-top:8px">${["الورشة اليوم","التطبيق في صفك خلال أسبوعين","مجتمع تعلم مهني في مدرستك","زيارة صفية للقياس"].map((t,i) => `<li><b>${toAr(i+1)}</b><span>${t}</span></li>`).join("")}</ol></div>
+   ${idea("نعمل اليوم على درسك الحقيقي، لا على مثال نظري")}` },
+ { id: "route", s: 0, h: () => `<span class="kick">ماذا سنفعل اليوم؟</span><h1>ست محطات عملية</h1>
+   <ol class="list">${[["أين أقف؟","تقيّم نفسك من جوالك","٦"],["ماذا يرى الزائر؟","البطاقة بلغة بسيطة","٥"],["السؤال الجيد","نرفع أسئلتنا من «ما» إلى «لماذا»","١٠"],["يقرأ ويحسب","قراءة ورقم في كل مادة","٨"],["درسي في بطاقة","خطة درسك بمساعدة الذكاء الاصطناعي","١٠"],["قبل أن تغادر","قائمة التحقق وتقييم الجلسة","٦"]].map((x,i) => `<li><b>${toAr(i+1)}</b><span><strong>${x[0]}</strong> · ${x[2]} دقائق<br><small class="lbl">${x[1]}</small></span></li>`).join("")}</ol>
+   ${idea("تخرج من اللقاء ومعك خطة درسك القادم من كتابك")}` },
+ { id: "qr", s: 1, h: () => `<span class="kick">المحطة الأولى · ٦ دقائق</span><h1>أين أقف؟</h1>
+   <ol class="list"><li><b>١</b><span>قيّم نفسك في ستة جوانب</span></li><li><b>٢</b><span>«أي بند؟» خمسة مواقف صفية</span></li><li><b>٣</b><span>اختر البند الأصعب عليك</span></li></ol>
+   <a class="btn go" href="index.html">ابدأ النشاط</a>${todo("أجب بصدق، فالنتائج تظهر على الشاشة دون أسماء")}` },
+ { id: "see", s: 2, h: () => `<span class="kick">المحطة الثانية</span><h1>ماذا يرى الزائر في حصتك؟</h1>
+   <div class="nums"><div><b>${toAr(12)}</b>مؤشراً</div><div><b>${toAr(17)}</b>بنداً</div><div><b>${toAr(4)}</b>مستويات</div></div>
+   <div class="card"><h3>ملاحظات شائعة</h3><p>الهدف وبيانات الحصة غير مكتوبة · الأسئلة كلها تذكّر وحفظ · تقويم واحد لكل الطلاب</p></div>
+   ${idea("كل بند له مشاهدات يراها الزائر بعينه")}` },
+ { id: "axes", s: 2, h: () => `<span class="kick">البطاقة بلغة بسيطة</span><h1>١٧ بنداً في ستة أسئلة</h1>
+   ${AXES.map(x => `<div class="ax ${x[3] ? "hot" : ""}"><h3>${x[0]}</h3><p class="lbl" style="margin:0">${x[1]}</p><div class="its">${x[2].map(n => `<span>${toAr(n)}</span>`).join("")}</div></div>`).join("")}
+   ${idea("اليوم نركّز على المحاط بالبرتقالي")}` },
+ { id: "ladder", s: 3, h: () => `<span class="kick">المحطة الثالثة · البند ١٠</span><h1>السؤال الجيد يرفع التفكير</h1>
+   <ol class="list">${[["تذكّر","ما؟ متى؟ عدّد","ما مراحل دورة الماء؟"],["تحليل","لماذا؟ ما الدليل؟ قارن","لماذا يزيد التبخر في الصيف؟"],["حكم ورأي","أيهما أفضل؟ هل تتفق؟","تحلية البحر أم جمع الأمطار؟ ولماذا؟"],["إبداع وحل","ماذا لو؟ اقترح، صمّم","اقترح طريقتين لتقليل هدر الماء"]].map((x,i) => `<li><b>${toAr(i+1)}</b><span><strong>${x[0]}</strong> · <small>${x[1]}</small><br>${x[2]}</span></li>`).join("")}</ol>
+   ${idea("أضف في كل حصة سؤال «لماذا» أو «ماذا لو»")}` },
+ { id: "lift", s: 3, h: () => `<span class="kick">نشاط جماعي · ٦ دقائق</span><h1>ارفع السؤال</h1>
+   <div class="ex"><div class="a"><b>قبل</b>ما عاصمة المملكة؟</div><div class="z"><b>بعد</b>لماذا اختيرت الرياض عاصمة؟ اذكر سببين من الخريطة</div></div>
+   ${[1,2,3].map(i => `<div class="pair"><span class="n">السؤال ${toAr(i)}</span>${fld("q"+i+"a","سؤال «ما» من كتابي")}${fld("q"+i+"b","بعد الرفع: «لماذا» أو «ماذا لو»")}</div>`).join("")}
+   <p class="saved" data-saved></p>${todo("افتح كتابك وارفع ثلاثة أسئلة من درسك")}` },
+ { id: "read", s: 4, h: () => `<span class="kick">المحطة الرابعة · البند ٩</span><h1>الطالب يقرأ… ويحسب</h1>
+   <div class="card"><h3>أمثلة</h3><p>العلوم: يقرأ فقرة ويستخرج فكرتها · يقرأ جدول التجربة ويحسب الفرق<br>الإسلامية: يقرأ النص ويستنتج الحكم · يحسب مقدار الزكاة</p></div>
+   ${fld("rd","نشاطي القرائي (دقيقتان)","ماذا سيقرأ الطالب؟ وماذا يستخرج؟", true)}
+   ${fld("nm","نشاطي العددي","ماذا سيحسب الطالب؟", true)}
+   <p class="saved" data-saved></p>${todo("من كتابك: اكتب النشاطين لدرسك القادم")}` },
+ { id: "hexa", s: 5, h: () => `<span class="kick">المحطة الخامسة · ١٠ دقائق</span><h1>بطاقة درسي</h1>
+   ${fld("lesson","اسم الدرس","من كتابك المدرسي")}
+   ${HEXA.map(x => fld(x[0], x[1], x[2], true)).join("")}
+   <p class="saved" data-saved></p>
+   <button class="btn go" type="button" data-copy="card">نسخ بطاقتي</button>${todo("اكتب العناصر الستة لدرسك القادم")}` },
+ { id: "ai", s: 5, h: () => `<span class="kick">الذكاء الاصطناعي يخطط معك</span><h1>صوّر الدرس… واحصل على خطة كاملة</h1>
+   <ol class="list"><li><b>١</b><span><strong>صوّر الدرس</strong> من كتابك المدرسي صورة واضحة</span></li><li><b>٢</b><span><strong>الصق الطلب</strong> في أداة ذكاء اصطناعي تقبل الصور، مع الصورة</span></li><li><b>٣</b><span><strong>راجع وعدّل</strong> الخطة لتناسب طلابك</span></li></ol>
+   <div class="card"><h3>تنبيهات</h3><p>تحقق من صحة المعلومات · لا تضع أسماء الطلاب أو بياناتهم · عدّل الخطة لمستوى فصلك</p></div>
+   ${idea("الذكاء الاصطناعي يوفّر وقت الكتابة… والمعلم يصنع الجودة")}` },
+ { id: "prompt", s: 5, h: () => `<span class="kick">انسخها واستخدمها</span><h1>قائمة الطلبات الجاهزة</h1>
+   <p>اكتب بيانات درسك فتدخل في الطلب تلقائياً، ثم انسخه.</p>
+   ${fld("p_lesson","اسم الدرس", store.lesson || "")}${fld("p_subject","المادة")}${fld("p_grade","الصف")}
+   <button class="btn go" type="button" data-copy="prompt">نسخ قائمة الطلبات</button>
+   <div class="prompt" id="promptTxt">${esc(PROMPT())}</div>
+   ${todo("صوّر درسك، والصق القائمة مع الصورة، وراجع الخطة")}` },
+ { id: "check", s: 6, h: () => `<span class="kick">خذها معك</span><h1>قائمة التحقق</h1>
+   <p>البنود السبعة عشر في ورقة واحدة، تحفظها وتطبعها.</p>
+   <a class="btn go" href="checklist.html">افتح قائمة التحقق</a>${todo("طبّقها على آخر حصة قدّمتها: كم بنداً من ١٧ حققت؟")}` },
+ { id: "after", s: 6, h: () => `<span class="kick">ماذا بعد اللقاء؟</span><h1>من القاعة إلى الصف</h1>
+   <ol class="list"><li><b>١</b><span><strong>طبّق</strong> خلال أسبوعين، واحتفظ بشاهد من أعمال الطلاب</span></li><li><b>٢</b><span><strong>ناقش</strong> تجربتك في مجتمع التعلم المهني</span></li><li><b>٣</b><span><strong>قِس</strong> بزيارة صفية تقارن حصتك بالسابقة</span></li></ol>
+   ${idea("التطوير يبدأ في حصتك القادمة")}` },
+ { id: "thanks", s: 6, h: () => `<span class="kick">ختام اللقاء</span><h1>شكراً لك</h1>
+   <p>قيّم نفسك من جديد، وقيّم الجلسة، وشاركنا أفكارك التطويرية.</p>
+   <a class="btn go" href="index.html?p=post">قيّم الجلسة</a>${idea("حصة واحدة مكتملة على البطاقة… ثم تصبح عادة")}` }
+];
+
+let cur = 0, follow = true, liveId = null;
+$("#track").innerHTML = STAGES.map(() => "<i></i>").join("");
+
+function show(i, fromLive) {
+  cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+  const sl = SLIDES[cur];
+  const v = $("#view"); v.className = ""; void v.offsetWidth; v.className = "view";
+  v.innerHTML = sl.h();
+  $("#stage").textContent = sl.s ? `المحطة ${toAr(sl.s)}: ${STAGES[sl.s]}` : "الافتتاح";
+  document.querySelectorAll("#track i").forEach((x, k) => x.classList.toggle("on", k <= sl.s));
+  $("#pg").textContent = `${toAr(cur + 1)} / ${toAr(SLIDES.length)}`;
+  $("#back").classList.toggle("on", !follow && liveId && liveId !== sl.id);
+  if (!fromLive) scrollTo(0, 0);
+}
+
+// الكتابة والحفظ
+let saveT = null;
+document.addEventListener("input", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  store[k] = e.target.value.slice(0, 600);
+  clearTimeout(saveT); saveT = setTimeout(() => { save(); document.querySelectorAll("[data-saved]").forEach(x => x.textContent = "حُفظ على جوالك"); }, 400);
+  if (k.startsWith("p_")) $("#promptTxt").textContent = PROMPT();
+});
+document.addEventListener("change", e => { const c = e.target.dataset.c; if (c) { store[c] = e.target.checked; save(); } });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const txt = b.dataset.copy === "prompt" ? PROMPT()
+    : `بطاقة درسي: ${store.lesson || ""}\n` + HEXA.map(x => `${x[1]}: ${store[x[0]] || ""}`).join("\n");
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = "تم النسخ ✓"; }
+  catch (err) {
+    const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); b.textContent = "تم النسخ ✓"; } catch (x) { b.textContent = "انسخ النص يدوياً"; }
+    t.remove();
+  }
+  setTimeout(() => b.textContent = old, 2200);
+});
+
+// التنقل اليدوي يوقف المتابعة حتى يعود المعلم
+$("#prev").addEventListener("click", () => { follow = false; show(cur - 1); renderLive(); });
+$("#next").addEventListener("click", () => { follow = false; show(cur + 1); renderLive(); });
+$("#back").addEventListener("click", () => { follow = true; const i = SLIDES.findIndex(x => x.id === liveId); if (i >= 0) show(i); renderLive(); });
+$("#live").addEventListener("click", () => $("#back").click());
+
+let online = false;
+function renderLive() {
+  const b = $("#live");
+  if (!C.SCRIPT_URL) { b.textContent = "تصفّح حر"; b.classList.remove("on"); return; }
+  b.textContent = follow ? (online ? "● متابع للعرض" : "جارٍ الاتصال…") : "○ عُد للعرض";
+  b.classList.toggle("on", follow && online);
+  $("#back").classList.toggle("on", !follow && liveId && liveId !== SLIDES[cur].id);
+}
+
+// المزامنة: قراءة الشريحة الحالية من العرض
+async function poll() {
+  if (!C.SCRIPT_URL) return;
+  try {
+    const r = await fetch(C.SCRIPT_URL + "?action=slide&t=" + Date.now());
+    const j = await r.json(); online = true;
+    if (j && j.slide && j.slide !== liveId) {
+      liveId = j.slide;
+      const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+      if (follow && !typing) { const i = SLIDES.findIndex(x => x.id === liveId); if (i >= 0 && i !== cur) show(i); }
+      else if (follow && typing) $("#back").classList.add("on");
+    }
+  } catch (e) { online = false; }
+  renderLive();
+}
+
+const start = SLIDES.findIndex(x => "#" + x.id === location.hash);
+show(start >= 0 ? start : 0);
+renderLive();
+if (C.SCRIPT_URL) { poll(); setInterval(poll, Math.max(2, C.SYNC_SECONDS || 3) * 1000); }
+}
+</script>
+</body>
+</html>

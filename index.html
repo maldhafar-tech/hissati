@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصتي على البطاقة | نشاط المعلم</title>
+<link rel="stylesheet" href="style.css">
+<style>
+header.top{background:var(--teal);color:#fff;padding:14px 16px 18px}
+header.top .in{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+header.top img{width:58px;background:#fff;border-radius:10px;padding:4px}
+header.top h1{font-size:22px;margin:0}
+header.top p{margin:0;font-size:14px;opacity:.85}
+.prog{max-width:640px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--accent)}
+main{max-width:640px;margin:auto;padding:16px 16px 40px}
+.card{background:var(--paper);border-radius:16px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.step{display:none}.step.on{display:block}
+.tag{display:inline-block;background:#e3efee;color:var(--teal-d);font-weight:700;font-size:14px;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.fld{margin:14px 0}
+.fld label{display:block;font-weight:700;margin-bottom:6px}
+.fld select,.fld input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav .btn{flex:1}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="moe-logo.png" alt="شعار وزارة التعليم">
+  <div><h1>حصتي على البطاقة</h1><p id="phaseLbl">لقاء تطويري تطبيقي · النشاط القبلي</p></div>
+</div></header>
+<div class="prog" id="prog"></div>
+
+<main>
+<!-- ٠: البيانات -->
+<section class="step on" id="s0"><div class="card">
+  <span class="tag">قبل أن نبدأ</span>
+  <h2>أهلاً بك</h2>
+  <p>ستحل ثلاثة أنشطة قصيرة في أقل من ست دقائق. تظهر إجابات القاعة مجمّعة على الشاشة، ولا يُعرض اسمك.</p>
+  <div class="fld"><label for="school">مدرستك</label><select id="school"><option value="">اختر المدرسة</option></select></div>
+  <div class="fld" id="otherBox" hidden><label for="other">اكتب اسم مدرستك</label><input id="other" placeholder="مثال: ابتدائية …"></div>
+  <div class="fld"><label for="tname">اسمك <span class="lbl">(اختياري)</span></label><input id="tname" autocomplete="name" placeholder="مثال: أحمد"></div>
+  <div class="nav"><button class="btn" id="start" disabled>ابدأ</button></div>
+  <p class="note" id="modeNote"></p>
+</div></section>
+
+<style>
+.axis{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.axis h3{font-size:18px;margin:0}
+.axis p{margin:2px 0 10px;font-size:14px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.lv button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lv button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.lv button[aria-pressed=true]::before{background:#fff}
+</style>
+<!-- ١: أين أقف -->
+<section class="step" id="s1"><div class="card">
+  <span class="tag">النشاط الأول</span>
+  <h2>أين أقف؟</h2>
+  <p>قدّر ممارستك في حصصك الآن، بصدق. لا توجد إجابة صحيحة أو خاطئة.</p>
+  <div id="axes"></div>
+  <div class="nav"><button class="btn" id="n1" disabled>التالي</button></div>
+</div></section>
+
+<style>
+.scene{background:#f6f8f8;border-right:5px solid var(--teal);border-radius:10px;padding:14px;font-size:18px;margin:10px 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:right;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;font-size:16px;display:flex;gap:10px;align-items:center}
+.opts button b{flex:none;width:34px;height:34px;border-radius:50%;background:#e3efee;color:var(--teal-d);display:grid;place-items:center;font-size:15px}
+.opts button.ok{border-color:var(--g);background:#e9f5ee}
+.opts button.ok b{background:var(--g);color:#fff}
+.opts button.no{border-color:var(--r);background:#fbecea}
+.opts button.no b{background:var(--r);color:#fff}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff7e0;font-size:15px}
+.fb.on{display:block}
+.qn{font-size:14px;color:var(--mute)}
+</style>
+<!-- ٢: أي بند -->
+<section class="step" id="s2"><div class="card">
+  <span class="tag">النشاط الثاني</span>
+  <h2>أي بند؟</h2>
+  <p class="qn" id="qn"></p>
+  <div class="scene" id="scene"></div>
+  <p style="margin:0 0 8px;font-weight:700">هذا المشهد يحقق أي بند من بنود بطاقة الملاحظة الصفية؟</p>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <div class="nav"><button class="btn" id="n2" disabled>التالي</button></div>
+</div></section>
+
+<style>
+.hard{display:grid;gap:6px;max-height:60vh;overflow:auto;padding:2px}
+.hard label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;background:#fff}
+.hard input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.hard label:has(input:checked){border-color:var(--accent);background:#fdeee8}
+.hard b{color:var(--teal);flex:none;width:26px}
+</style>
+<!-- ٣: البند الأصعب -->
+<section class="step" id="s3"><div class="card">
+  <span class="tag">النشاط الثالث</span>
+  <h2>البند الأصعب</h2>
+  <p>أي بند تراه الأصعب تحقيقاً في حصتك؟ اختر بنداً واحداً.</p>
+  <div class="hard" id="hard"></div>
+  <div class="nav"><button class="btn" id="n3" disabled>إرسال إجاباتي</button></div>
+</div></section>
+
+<style>
+.rq{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.rq h3{font-size:17px;margin:0 0 8px}
+.stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stars button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:18px;font-weight:700}
+.stars button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+</style>
+<!-- ٥: تقييم الجلسة -->
+<section class="step" id="s5"><div class="card">
+  <span class="tag">قبل أن تغادر</span>
+  <h2>قيّم الجلسة</h2>
+  <p>رأيك يطوّر اللقاءات القادمة. (١ ضعيف · ٥ ممتاز)</p>
+  <div id="rates"></div>
+  <div class="fld"><label for="best">ما أكثر ما أفادك؟ <span class="lbl">(اختياري)</span></label><textarea id="best" maxlength="300"></textarea></div>
+  <div class="fld"><label for="improve">أفكارك التطويرية للجلسة واللقاءات القادمة <span class="lbl">(اختياري)</span></label><textarea id="improve" maxlength="300"></textarea></div>
+  <div class="nav"><button class="btn" id="n5" disabled>إرسال التقييم</button></div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.res div{border-radius:10px;padding:10px;color:#fff;font-size:15px}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.sent{padding:12px;border-radius:12px;margin:12px 0;font-size:15px}
+.sent.ok{background:#e9f5ee;color:#1d5c39}.sent.wait{background:#eef2f2}.sent.err{background:#fbecea;color:#8a2a22}
+</style>
+<!-- ٤: النهاية -->
+<section class="step" id="s4"><div class="card">
+  <span class="tag">أحسنت</span>
+  <h2 id="doneTtl">نتيجتك</h2>
+  <div id="scoreBox"><p class="lbl" style="margin:0">إجاباتك الصحيحة في «أي بند؟»</p><p class="big" id="score"></p></div>
+  <p style="font-weight:700;margin:16px 0 0">تقديرك الذاتي</p>
+  <div class="res" id="mine"></div>
+  <div class="sent wait" id="sent">جارٍ الإرسال…</div>
+  <button class="btn ghost" id="retry" hidden>إعادة الإرسال</button>
+  <div class="nav"><a class="btn" href="checklist.html" style="text-decoration:none">افتح قائمة التحقق: حصتي على البطاقة</a></div>
+</div></section>
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const C = window.LIQAA_CONFIG, D = window.LIQAA_DATA;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const phase = new URLSearchParams(location.search).get("p") === "post" ? "post" : "pre";
+const steps = phase === "post" ? ["s0","s1","s5","s4"] : ["s0","s1","s2","s3","s4"];
+const COLORS = { g: "var(--g)", y: "var(--y)", r: "var(--r)" };
+
+let uid = "";
+try { uid = localStorage.getItem("liqaa_uid") || ""; if (!uid) { uid = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); localStorage.setItem("liqaa_uid", uid); } }
+catch (e) { uid = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+const st = { school: "", name: "", axes: {}, answers: [], score: 0, hard: null, rating: {} };
+
+if (phase === "post") { $("#phaseLbl").textContent = "لقاء تطويري تطبيقي · الختام"; document.querySelector("#s1 h2").textContent = "قيّم نفسك من جديد"; document.querySelector("#s1 .tag").textContent = "بعد اللقاء"; }
+$("#modeNote").textContent = C.SCRIPT_URL ? "" : "وضع التجربة: الإجابات لا تُحفظ حتى يُضاف رابط الحفظ في ملف الإعداد.";
+
+// المدارس
+$("#school").innerHTML += C.SCHOOLS.map(s => `<option>${esc(s)}</option>`).join("") + '<option value="__other">مدرسة أخرى</option>';
+try { const last = localStorage.getItem("liqaa_school"); if (last && C.SCHOOLS.includes(last)) $("#school").value = last; } catch (e) {}
+const schoolVal = () => $("#school").value === "__other" ? $("#other").value.trim().slice(0, 60) : $("#school").value;
+const chk0 = () => { $("#otherBox").hidden = $("#school").value !== "__other"; $("#start").disabled = !schoolVal(); };
+$("#school").addEventListener("change", chk0); $("#other").addEventListener("input", chk0); chk0();
+
+// شريط التقدم
+$("#prog").innerHTML = steps.map(() => "<i></i>").join("");
+let cur = 0;
+function go(i) {
+  cur = i;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s.id === steps[i]));
+  document.querySelectorAll("#prog i").forEach((b, j) => b.classList.toggle("on", j <= i));
+  scrollTo(0, 0);
+}
+
+$("#start").addEventListener("click", () => {
+  st.school = schoolVal(); st.name = $("#tname").value.trim().slice(0, 60);
+  try { localStorage.setItem("liqaa_school", st.school); } catch (e) {}
+  go(1);
+});
+
+// النشاط الأول
+$("#axes").innerHTML = D.AXES.map(a => `
+  <div class="axis"><h3>${a.t}</h3><p>${a.d}</p>
+  <div class="lv" role="group" aria-label="${a.t}">
+  ${D.LEVELS.map(l => `<button type="button" data-a="${a.k}" data-v="${l.v}" aria-pressed="false" style="--c:${COLORS[l.k]}">${l.t}</button>`).join("")}
+  </div></div>`).join("");
+$("#axes").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  st.axes[b.dataset.a] = +b.dataset.v;
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#n1").disabled = Object.keys(st.axes).length < D.AXES.length;
+});
+$("#n1").addEventListener("click", () => { go(2); if (phase === "pre") showScene(0); });
+
+// تقييم الجلسة (البعدي)
+const RATES = [["clarity","وضوح الفكرة والمحتوى"],["useful","فائدة الأنشطة لحصتي"],["apply","سهولة تطبيق ما تعلمته"],["org","تنظيم الجلسة وإدارة الوقت"]];
+$("#rates").innerHTML = RATES.map(r => `<div class="rq"><h3>${r[1]}</h3><div class="stars" role="group" aria-label="${r[1]}">${[1,2,3,4,5].map(v => `<button type="button" data-r="${r[0]}" data-v="${v}" aria-pressed="false">${toAr(v)}</button>`).join("")}</div></div>`).join("");
+$("#rates").addEventListener("click", e => {
+  const b = e.target.closest("button[data-r]"); if (!b) return;
+  st.rating[b.dataset.r] = +b.dataset.v;
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#n5").disabled = Object.keys(st.rating).length < RATES.length;
+});
+$("#n5").addEventListener("click", () => { go(3); finish(); });
+
+// النشاط الثاني
+let qi = 0;
+function showScene(i) {
+  qi = i; const q = D.SCENES[i];
+  $("#qn").textContent = `المشهد ${toAr(i + 1)} من ${toAr(D.SCENES.length)}`;
+  $("#scene").textContent = q.s;
+  $("#opts").innerHTML = q.o.map(n => `<button type="button" data-n="${n}"><b>${toAr(n)}</b><span>${D.ITEMS[n].n}</span></button>`).join("");
+  $("#fb").className = "fb"; $("#fb").textContent = "";
+  $("#n2").disabled = true;
+  $("#n2").textContent = i === D.SCENES.length - 1 ? "إلى النشاط الثالث" : "المشهد التالي";
+}
+$("#opts").addEventListener("click", e => {
+  const b = e.target.closest("button[data-n]"); if (!b || b.disabled) return;
+  const q = D.SCENES[qi], n = +b.dataset.n, ok = n === q.a;
+  st.answers[qi] = n; if (ok) st.score++;
+  $("#opts").querySelectorAll("button").forEach(x => { x.disabled = true; if (+x.dataset.n === q.a) x.classList.add("ok"); });
+  if (!ok) b.classList.add("no");
+  $("#fb").textContent = (ok ? "إجابة صحيحة. " : `الإجابة الأدق: البند ${toAr(q.a)}. `) + q.why;
+  $("#fb").className = "fb on";
+  $("#n2").disabled = false;
+});
+$("#n2").addEventListener("click", () => { if (qi < D.SCENES.length - 1) showScene(qi + 1); else go(3); });
+
+// النشاط الثالث
+$("#hard").innerHTML = Object.keys(D.ITEMS).map(n => `<label><input type="radio" name="hard" value="${n}"><b>${toAr(n)}</b><span>${D.ITEMS[n].n}</span></label>`).join("");
+$("#hard").addEventListener("change", e => { st.hard = +e.target.value; $("#n3").disabled = false; });
+$("#n3").addEventListener("click", () => { go(4); finish(); });
+
+// النهاية والإرسال
+function finish() {
+  if (phase === "post") { $("#scoreBox").hidden = true; $("#doneTtl").textContent = "شكراً لك، وصل تقييمك"; }
+  else $("#score").textContent = `${toAr(st.score)} من ${toAr(D.SCENES.length)}`;
+  $("#mine").innerHTML = D.AXES.map(a => { const l = D.LEVELS.find(x => x.v === st.axes[a.k]); return `<div style="background:${COLORS[l.k]}">${a.t}<br><b>${l.t}</b></div>`; }).join("");
+  send();
+}
+async function send() {
+  const box = $("#sent"); $("#retry").hidden = true;
+  if (!C.SCRIPT_URL) { box.className = "sent wait"; box.textContent = "وضع التجربة: لم تُرسل الإجابات لأن رابط الحفظ غير مضاف."; return; }
+  box.className = "sent wait"; box.textContent = "جارٍ الإرسال…";
+  const payload = { id: uid, phase, school: st.school, name: st.name, axes: st.axes, answers: st.answers, score: phase === "pre" ? st.score : null, hard: st.hard, rating: phase === "post" ? st.rating : null, best: phase === "post" ? $("#best").value.trim() : "", improve: phase === "post" ? $("#improve").value.trim() : "", ts: new Date().toLocaleString("en-GB") };
+  try {
+    await fetch(C.SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    box.className = "sent ok"; box.textContent = "وصلت إجاباتك. انظر إلى الشاشة.";
+  } catch (e) {
+    box.className = "sent err"; box.textContent = "تعذّر الإرسال. تحقق من الاتصال ثم أعد المحاولة.";
+    $("#retry").hidden = false;
+  }
+}
+$("#retry").addEventListener("click", send);
+}
+</script>
+</body>
+</html>

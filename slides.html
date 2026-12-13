@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصتي على البطاقة | العرض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+:root{
+  --deep:#082f33; --teal:#0f5e64; --sea:#cfe6e3; --ivory:#fbf8f2; --ink:#14201f; --mute:#566665;
+  --sand:#d8b67a; --sand2:#f3e6c9; --coral:#e4572e; --g:#2e8b57;
+  --barH:84px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#041e21}
+body{font-family:"Tajawal",Tahoma,sans-serif;color:var(--ink);direction:rtl}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#stage{position:fixed;inset:0 0 var(--barH) 0;overflow:hidden}
+#deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;direction:rtl}
+.slide{position:absolute;inset:0;border-radius:22px;overflow:hidden;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;background:var(--ivory);padding:64px 90px 50px;display:flex;flex-direction:column}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.slide.dark{background:radial-gradient(120% 120% at 85% 0%,#14757c 0%,#0b4247 45%,#062528 100%);color:#fff}
+.slide .corner{position:absolute;top:34px;left:44px;width:90px;background:#fff;border-radius:14px;padding:6px}
+
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 150ms + 150ms)}
+.slide.on .r{opacity:1;transform:none}
+
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:25px;font-weight:700;color:var(--teal)}
+.kick::before{content:"";width:46px;height:3px;background:var(--sand);border-radius:2px}
+.dark .kick{color:var(--sand)}
+h1,h2,h3{margin:0;line-height:1.2}
+.ttl{font-size:66px;font-weight:800;color:var(--deep);margin:12px 0 22px}
+.dark .ttl{color:#fff}
+.lead{font-size:32px;color:var(--mute);margin:0 0 24px;line-height:1.6}
+.dark .lead{color:#d5e8e6}
+.num{font-weight:800;font-variant-numeric:tabular-nums}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+/* رسالة الشريحة: الفكرة أو المطلوب */
+.msg{display:flex;align-items:center;gap:20px;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:700;background:var(--deep);color:#fff;margin-top:22px}
+.msg b{flex:none;background:var(--sand);color:var(--deep);border-radius:12px;padding:6px 16px;font-size:24px}
+.msg.do{background:var(--coral)}
+.msg.do b{background:#fff;color:var(--coral)}
+.dark .msg{background:rgba(255,255,255,.1);border:1px solid rgba(216,182,122,.5)}
+.dark .msg.do{background:var(--coral);border:0}
+.card{background:#fff;border:1px solid #ece6da;border-radius:22px;padding:26px 28px;box-shadow:0 20px 40px -32px rgba(8,47,51,.45)}
+.dark .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none;color:#fff}
+.pq{position:absolute;top:26px;left:40px;width:132px;background:#fff;border-radius:14px;padding:8px 8px 4px;text-align:center;font-size:14px;color:var(--deep);font-weight:800;z-index:3;box-shadow:0 6px 20px -10px rgba(0,0,0,.4)}
+.pq svg{width:100%;height:auto;display:block}
+.pq.in{position:static;width:auto;box-shadow:none;border:2px solid var(--deep);display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-align:right;font-size:20px;padding:10px}
+.chip{display:inline-flex;align-items:center;background:var(--sea);color:var(--deep);border-radius:10px;padding:4px 12px;font-size:20px;font-weight:700}
+.dark .chip{background:rgba(216,182,122,.2);color:var(--sand)}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ١ الغلاف -->
+<section class="slide dark" data-stage="0" data-title="الغلاف" data-id="cover">
+  <style>
+  .cover{display:grid;grid-template-columns:1.55fr .45fr;gap:50px;align-items:center;height:100%}
+  .cover .ttl{font-size:116px;font-weight:900;margin:20px 0 20px}
+  .cover .lead{font-size:38px;color:#fff}
+  .tags{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .tags span{background:rgba(216,182,122,.18);color:var(--sand);border-radius:40px;padding:8px 22px;font-size:25px;font-weight:700}
+  .seal{justify-self:center;width:360px;height:360px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(216,182,122,.5);position:relative;background:radial-gradient(circle,rgba(255,255,255,.1),rgba(255,255,255,0) 70%)}
+  .seal::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(216,182,122,.5)}
+  .seal .in{text-align:center}
+  .seal .big{font-size:160px;line-height:1;color:var(--sand)}
+  .seal .cap{font-size:30px;color:#e6f1ef}
+  </style>
+  <img class="corner" src="moe-logo.png" alt="شعار وزارة التعليم">
+  <div class="cover">
+    <div>
+      <span class="kick r" style="--i:0">لقاء تطويري تطبيقي للمعلمين</span>
+      <h1 class="ttl r" style="--i:1">حصتي على البطاقة</h1>
+      <p class="lead r" style="--i:2">كيف أقدّم حصة تحقق بنود بطاقة الملاحظة الصفية؟</p>
+      <div class="tags r" style="--i:3"><span>٤٥ دقيقة</span><span>٦ محطات</span><span>أحضر كتابك المدرسي</span></div>
+    </div>
+    <div class="seal r" style="--i:2"><div class="in"><div class="big num" data-count="17">٠</div><div class="cap">بنداً في البطاقة</div></div></div>
+  </div>
+</section>
+
+<!-- قبل أن نبدأ -->
+<section class="slide" data-stage="0" data-title="قبل أن نبدأ" data-id="req">
+  <style>
+  .req{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .req .card h3{font-size:36px;color:var(--deep);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+  .req .card h3 i{font-style:normal;width:54px;height:54px;border-radius:14px;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:26px}
+  .req ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+  .req .card{padding:32px 34px}
+  .req li{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:start;font-size:33px;line-height:1.4}
+  .req li::before{content:"";width:28px;height:28px;margin-top:6px;border:3px solid var(--sand);border-radius:8px}
+  .req li b{color:var(--coral)}
+  .link{display:grid;gap:10px}
+  .link span{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;background:var(--sea);color:var(--deep);border-radius:14px;padding:10px 16px;font-size:30px;font-weight:700}
+  .link span b{width:44px;height:44px;border-radius:50%;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:22px}
+  .link span.now{background:var(--deep);color:#fff}.link span.now b{background:var(--sand);color:var(--deep)}
+  </style>
+  <span class="kick r" style="--i:0">قبل أن نبدأ</span>
+  <h2 class="ttl r" style="--i:1">ما نحتاجه منك… ولماذا</h2>
+  <div class="body"><div class="req">
+    <div class="card r" style="--i:2"><h3><i>١</i>أحضر معك</h3><ul>
+      <li><span><b>كتابك المدرسي</b> مفتوحاً على درسك القادم</span></li>
+      <li><span>جوالك، لتمسح الرموز وتحل الأنشطة</span></li>
+      <li><span>قلماً، لتكتب خطة درسك</span></li>
+      <li><span>مشاركتك بأمثلة من حصتك الحقيقية</span></li>
+    </ul></div>
+    <div class="card r" style="--i:3"><h3><i>٢</i>الورشة ليست لقاءً منفصلاً</h3>
+      <p style="font-size:27px;color:var(--mute);margin:0 0 14px;line-height:1.5">ما تكتبه اليوم تطبّقه، ثم نتابعه معاً:</p>
+      <div class="link"><span class="now"><b>١</b>الورشة اليوم</span><span><b>٢</b>التطبيق في صفك خلال أسبوعين</span><span><b>٣</b>مجتمع تعلم مهني في مدرستك</span><span><b>٤</b>زيارة صفية للقياس</span></div>
+    </div>
+  </div></div>
+  <div class="msg r" style="--i:4"><b>الفكرة</b>نعمل اليوم على درسك الحقيقي، لا على مثال نظري</div>
+</section>
+
+<!-- ٢ ماذا سنفعل اليوم -->
+<section class="slide" data-stage="0" data-title="ماذا سنفعل اليوم؟" data-id="route">
+  <style>
+  .route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .st{background:#fff;border:1px solid #ece6da;border-radius:22px;padding:26px 20px;min-height:360px;display:flex;flex-direction:column;position:relative}
+  .st .n{width:64px;height:64px;border-radius:50%;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:32px;font-weight:800}
+  .st h3{font-size:36px;color:var(--deep);margin:18px 0 10px}
+  .st p{font-size:26px;color:var(--mute);margin:0;line-height:1.45}
+  .st .m{margin-top:auto;font-size:23px;font-weight:700;color:var(--teal)}
+  .st .m b{font-size:40px;color:var(--coral)}
+  </style>
+  <span class="kick r" style="--i:0">ماذا سنفعل اليوم؟</span>
+  <h2 class="ttl r" style="--i:1">ست محطات قصيرة… وكلها عملية</h2>
+  <div class="body"><div class="route" id="route"></div></div>
+  <div class="msg r" style="--i:9"><b>النتيجة</b>تخرج من اللقاء ومعك خطة درسك القادم من كتابك، مكتملة على البطاقة</div>
+</section>
+
+<!-- ٣ أين أقف؟ -->
+<section class="slide dark" data-stage="1" data-title="أين أقف؟" data-id="qr">
+  <style>
+  .qrwrap{display:grid;grid-template-columns:1fr 450px;gap:70px;align-items:center}
+  .qrbox{background:#fff;border-radius:28px;padding:24px;text-align:center;color:var(--ink)}
+  .qrbox .q svg{width:100%;height:auto;display:block}
+  .qrbox .u{direction:ltr;font-size:17px;color:var(--mute);word-break:break-all;margin-top:8px}
+  .acts{display:grid;gap:22px}
+  .act{display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center}
+  .act .i{width:76px;height:76px;border-radius:20px;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-size:36px;font-weight:800}
+  .act h3{font-size:42px}.act p{margin:4px 0 0;font-size:28px;color:#cfe2e0}
+  .lnk{color:var(--sand);font-size:21px;margin-top:20px;display:inline-block}
+  </style>
+  <img class="corner" src="moe-logo.png" alt="">
+  <span class="kick r" style="--i:0">المحطة الأولى · ٦ دقائق</span>
+  <h2 class="ttl r" style="--i:1">أين أقف؟</h2>
+  <div class="body"><div class="qrwrap">
+    <div class="acts">
+      <div class="act r" style="--i:2"><span class="i">١</span><div><h3>قيّم نفسك</h3><p>كيف تطبّق ستة جوانب في حصتك؟</p></div></div>
+      <div class="act r" style="--i:3"><span class="i">٢</span><div><h3>أي بند؟</h3><p>خمسة مواقف صفية: أي بند يحققه كل موقف؟</p></div></div>
+      <div class="act r" style="--i:4"><span class="i">٣</span><div><h3>الأصعب عليك</h3><p>اختر البند الأصعب في حصتك</p></div></div>
+      <a class="lnk r" style="--i:5" href="screen.html" target="_blank" rel="noopener">شاشة النتائج المباشرة ←</a>
+    </div>
+    <div class="qrbox r" style="--i:2"><div style="font-size:26px;font-weight:800;color:var(--deep);margin-bottom:8px">صفحة المشارك</div><div class="q" id="qrPre"></div><div class="u" id="uPre"></div></div>
+  </div></div>
+  <div class="msg do r" style="--i:6"><b>دورك الآن</b>امسح الرمز مرة واحدة: يتابع جوالك العرض، ومنه تحل الأنشطة</div>
+</section>
+
+<!-- ٤ ماذا يرى الزائر؟ -->
+<section class="slide" data-stage="2" data-title="ماذا يرى الزائر؟" data-id="see">
+  <style>
+  .see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .see .card{text-align:center;padding:34px 24px}
+  .see .v{font-size:140px;line-height:1;color:var(--deep)}
+  .see h3{font-size:34px;color:var(--teal);margin-top:10px}
+  .see p{font-size:24px;color:var(--mute);margin:8px 0 0}
+  .gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+  .gaps div{border-right:6px solid var(--coral);background:#fff;border-radius:14px;padding:22px 26px;font-size:32px;line-height:1.4}
+  .gaps small{display:block;font-size:20px;color:var(--coral);font-weight:700;margin-bottom:4px}
+  </style>
+  <span class="kick r" style="--i:0">المحطة الثانية · ٥ دقائق</span>
+  <h2 class="ttl r" style="--i:1">ماذا يرى الزائر في حصتك؟</h2>
+  <div class="body">
+    <div class="see">
+      <div class="card r" style="--i:2"><div class="v num" data-count="12">٠</div><h3>مؤشراً</h3><p>هي ما تقيسه البطاقة</p></div>
+      <div class="card r" style="--i:3"><div class="v num" data-count="17">٠</div><h3>بنداً</h3><p>يُرصد كل منها بمشاهدات واضحة</p></div>
+      <div class="card r" style="--i:4"><div class="v num" data-count="4">٠</div><h3>مستويات تقدير</h3><p>من ١ إلى ٤ لكل بند</p></div>
+    </div>
+    <div class="gaps">
+      <div class="r" style="--i:5"><small>ملاحظة شائعة</small>الهدف وبيانات الحصة غير مكتوبة</div>
+      <div class="r" style="--i:6"><small>ملاحظة شائعة</small>الأسئلة كلها تذكّر وحفظ</div>
+      <div class="r" style="--i:7"><small>ملاحظة شائعة</small>تقويم واحد لكل الطلاب</div>
+    </div>
+  </div>
+  <div class="msg r" style="--i:8"><b>الفكرة</b>البطاقة ليست غامضة: كل بند له مشاهدات يراها الزائر بعينه</div>
+</section>
+
+<!-- ٥ البطاقة بلغة بسيطة -->
+<section class="slide" data-stage="2" data-title="البطاقة بلغة بسيطة" data-id="axes">
+  <style>
+  .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .ax{background:#fff;border:1px solid #ece6da;border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+  .ax h3{font-size:36px;color:var(--deep)}
+  .ax p{margin:0;font-size:26px;color:var(--mute);line-height:1.45}
+  .ax .its{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .ax .its span{min-width:44px;height:44px;padding:0 8px;border-radius:12px;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:22px;font-weight:800}
+  .ax.hot{border:2px solid var(--coral)}
+  .ax.hot .its span{background:var(--coral);color:#fff}
+  </style>
+  <span class="kick r" style="--i:0">البطاقة بلغة بسيطة</span>
+  <h2 class="ttl r" style="--i:1">١٧ بنداً… في ستة أسئلة تسألها لنفسك</h2>
+  <div class="body"><div class="axes" id="axes"></div></div>
+  <div class="msg r" style="--i:9"><b>اليوم</b>نركّز على المحاط بالبرتقالي: التفكير، والقراءة والحساب، والتقويم</div>
+</section>
+
+<!-- ٦ سلم الأسئلة -->
+<section class="slide dark" data-stage="3" data-title="سلّم الأسئلة" data-id="ladder">
+  <style>
+  .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end;height:100%}
+  .rung{border-radius:22px 22px 10px 10px;padding:24px 22px;display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+  .rung h3{font-size:36px;margin-bottom:8px}
+  .rung .w{font-size:23px;color:var(--sand);font-weight:700;margin-bottom:12px}
+  .rung p{margin:0;font-size:25px;color:#e3f0ee;line-height:1.45}
+  .rung.top{background:linear-gradient(180deg,rgba(216,182,122,.32),rgba(216,182,122,.06));border-color:rgba(216,182,122,.6)}
+  </style>
+  <img class="corner" src="moe-logo.png" alt="">
+  <span class="kick r" style="--i:0">المحطة الثالثة · ١٠ دقائق · البند ١٠</span>
+  <h2 class="ttl r" style="--i:1">السؤال الجيد يرفع التفكير</h2>
+  <div class="body" style="justify-content:flex-end"><div class="ladder" style="height:440px">
+    <div class="rung r" style="--i:2;height:45%"><h3>تذكّر</h3><span class="w">ما؟ متى؟ عدّد</span><p>ما مراحل دورة الماء؟</p></div>
+    <div class="rung r top" style="--i:3;height:65%"><h3>تحليل</h3><span class="w">لماذا؟ ما الدليل؟ قارن</span><p>لماذا يزيد التبخر في الصيف؟ ما دليلك؟</p></div>
+    <div class="rung r top" style="--i:4;height:82%"><h3>حكم ورأي</h3><span class="w">أيهما أفضل؟ هل تتفق؟</span><p>تحلية البحر أم جمع الأمطار: أيهما أنفع لمدينتنا؟ ولماذا؟</p></div>
+    <div class="rung r top" style="--i:5;height:100%"><h3>إبداع وحل</h3><span class="w">ماذا لو؟ اقترح، صمّم</span><p>اقترح طريقتين لتقليل هدر الماء في مدرستك</p></div>
+  </div></div>
+  <div class="msg r" style="--i:6"><b>الفكرة</b>لا تكتفِ بسؤال «ما»: أضف في كل حصة سؤال «لماذا» أو «ماذا لو»</div>
+</section>
+
+<!-- ٧ ارفع السؤال -->
+<section class="slide" data-stage="3" data-title="نشاط: ارفع السؤال" data-id="lift">
+  <style>
+  .lift{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .ex{display:grid;gap:14px}
+  .ex .q{border-radius:18px;padding:28px 30px;font-size:38px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+  .ex .q b{font-size:24px}
+  .ex .a{background:#fff;border:1px solid #ece6da}
+  .ex .a b{color:var(--mute)}
+  .ex .z{background:var(--deep);color:#fff}
+  .ex .z b{color:var(--sand)}
+  .arrow{text-align:center;font-size:40px;color:var(--sand);line-height:1}
+  .steps{display:grid;gap:18px}
+  .steps div{display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center;font-size:37px;background:var(--sand2);border-radius:20px;padding:24px 26px}
+  .steps i{font-style:normal;width:70px;height:70px;border-radius:50%;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:32px;font-weight:800}
+  </style>
+  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
+  <span class="kick r" style="--i:0">نشاط جماعي · ٦ دقائق</span>
+  <h2 class="ttl r" style="--i:1">ارفع السؤال</h2>
+  <div class="body"><div class="lift">
+    <div class="ex">
+      <div class="q a r" style="--i:2"><b>قبل</b>ما عاصمة المملكة؟</div>
+      <div class="arrow r" style="--i:3">↓</div>
+      <div class="q z r" style="--i:4"><b>بعد</b>لماذا اختيرت الرياض عاصمة؟ اذكر سببين من الخريطة</div>
+    </div>
+    <div class="steps">
+      <div class="r" style="--i:5"><i>١</i>افتح كتابك واكتب ٣ أسئلة «ما» من درسك</div>
+      <div class="r" style="--i:6"><i>٢</i>حوّل كل سؤال إلى «لماذا» أو «ماذا لو»</div>
+      <div class="r" style="--i:7"><i>٣</i>شارك أفضل سؤال مع المجموعة</div>
+    </div>
+  </div></div>
+  <div class="msg do r" style="--i:8"><b>دوركم الآن</b>كل مجموعة تخرج بثلاثة أسئلة مرفوعة</div>
+</section>
+
+<!-- ٨ دقيقتان ورقم -->
+<section class="slide" data-stage="4" data-title="دقيقتان ورقم" data-id="read">
+  <style>
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .two .card{padding:36px 40px}
+  .two .card h3{font-size:50px;color:var(--deep);margin-bottom:6px}
+  .two .card .s{font-size:25px;color:var(--mute);margin:0 0 16px}
+  .two ul{margin:0;padding:0;list-style:none;display:grid;gap:20px}
+  .two li{font-size:33px;display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:baseline}
+  .two li b{color:var(--teal)}
+  .two .card.n h3{color:var(--coral)}
+  .two .card.n li b{color:var(--coral)}
+  </style>
+  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
+  <span class="kick r" style="--i:0">المحطة الرابعة · ٨ دقائق · البند ٩</span>
+  <h2 class="ttl r" style="--i:1">في كل حصة: الطالب يقرأ… ويحسب</h2>
+  <div class="body"><div class="two">
+    <div class="card r" style="--i:2"><h3>دقيقتان قراءة</h3><p class="s">مهما كانت مادتك</p><ul>
+      <li><b>العلوم</b>يقرأ فقرة ويستخرج فكرتها</li>
+      <li><b>الإسلامية</b>يقرأ النص ويستنتج الحكم</li>
+      <li><b>الاجتماعيات</b>يميّز الحقيقة من الرأي في خبر</li>
+    </ul></div>
+    <div class="card n r" style="--i:3"><h3>ونشاط برقم</h3><p class="s">حساب بسيط مرتبط بالدرس</p><ul>
+      <li><b>العلوم</b>يقرأ جدول التجربة ويحسب الفرق</li>
+      <li><b>الإسلامية</b>يحسب مقدار الزكاة</li>
+      <li><b>البدنية</b>يقيس التكرارات ويحسب المتوسط</li>
+    </ul></div>
+  </div></div>
+  <div class="msg do r" style="--i:4"><b>دورك الآن</b>من كتابك: اكتب نشاطاً قرائياً ونشاطاً عددياً لدرسك القادم</div>
+</section>
+
+<!-- ٩ درسي في بطاقة -->
+<section class="slide dark" data-stage="5" data-title="درسي في بطاقة" data-id="hexa">
+  <style>
+  .hexa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .hx{border-radius:22px;padding:34px 30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center}
+  .hx .n{width:62px;height:62px;border-radius:16px;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-size:30px;font-weight:800}
+  .hx h3{font-size:38px}
+  .hx p{margin:6px 0 0;font-size:27px;color:#d5e8e6}
+  </style>
+  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
+  <span class="kick r" style="--i:0">المحطة الخامسة · ١٠ دقائق</span>
+  <h2 class="ttl r" style="--i:1">حصة مكتملة = ستة عناصر</h2>
+  <div class="body"><div class="hexa">
+    <div class="hx r" style="--i:2"><span class="n">١</span><div><h3>الهدف مكتوب</h3><p>على السبورة من أول الحصة</p></div></div>
+    <div class="hx r" style="--i:3"><span class="n">٢</span><div><h3>بداية تكشف المستوى</h3><p>سؤالان عن الدرس السابق</p></div></div>
+    <div class="hx r" style="--i:4"><span class="n">٣</span><div><h3>نشاط يشارك فيه الجميع</h3><p>لكل طالب دور</p></div></div>
+    <div class="hx r" style="--i:5"><span class="n">٤</span><div><h3>سؤال «لماذا»</h3><p>من سلّم الأسئلة</p></div></div>
+    <div class="hx r" style="--i:6"><span class="n">٥</span><div><h3>قراءة ورقم</h3><p>دقيقتان ونشاط حسابي</p></div></div>
+    <div class="hx r" style="--i:7"><span class="n">٦</span><div><h3>تقويم بمستويات</h3><p>وتعليق يقترح التحسين</p></div></div>
+  </div></div>
+  <div class="msg do r" style="--i:8"><b>دورك الآن</b>افتح كتابك على درسك القادم، واكتب عناصره الستة</div>
+</section>
+
+<!-- الذكاء الاصطناعي -->
+<section class="slide dark" data-stage="5" data-title="الذكاء الاصطناعي يخطط معك" data-id="ai">
+  <style>
+  .ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .ai .c{border-radius:24px;padding:30px 28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);min-height:330px;display:flex;flex-direction:column}
+  .ai .n{width:70px;height:70px;border-radius:50%;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-size:34px;font-weight:800}
+  .ai h3{font-size:40px;margin:20px 0 10px}
+  .ai p{margin:0;font-size:27px;color:#d5e8e6;line-height:1.5}
+  .ai .ic{margin-top:auto;align-self:flex-start;background:rgba(216,182,122,.18);color:var(--sand);border-radius:12px;padding:6px 16px;font-size:22px;font-weight:700}
+  .warn{display:flex;gap:16px;margin-top:20px}
+  .warn span{flex:1;border:1px dashed rgba(216,182,122,.6);border-radius:14px;padding:12px 18px;font-size:23px;color:#f1e3c4}
+  </style>
+  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
+  <span class="kick r" style="--i:0">الذكاء الاصطناعي يخطط معك</span>
+  <h2 class="ttl r" style="--i:1">صوّر الدرس… واحصل على خطة كاملة</h2>
+  <div class="body">
+    <div class="ai">
+      <div class="c r" style="--i:2"><span class="n">١</span><h3>صوّر الدرس</h3><p>صوّر صفحة الدرس من كتابك المدرسي بجوالك، صورة واضحة كاملة</p><span class="ic">الكتاب المدرسي</span></div>
+      <div class="c r" style="--i:3"><span class="n">٢</span><h3>الصق الطلب</h3><p>افتح أداة ذكاء اصطناعي تقبل الصور، وأرفق الصورة، والصق قائمة الطلبات الجاهزة</p><span class="ic">قائمة الطلبات</span></div>
+      <div class="c r" style="--i:4"><span class="n">٣</span><h3>راجع وعدّل</h3><p>تأتيك خطة بالعناصر الستة والوقت. راجعها بخبرتك وعدّلها لطلابك</p><span class="ic">أنت صاحب القرار</span></div>
+    </div>
+    <div class="warn r" style="--i:5"><span>تحقق من صحة المعلومات قبل استخدامها</span><span>لا تضع أسماء الطلاب أو بياناتهم</span><span>عدّل الخطة لتناسب مستوى فصلك</span></div>
+  </div>
+  <div class="msg r" style="--i:6"><b>الفكرة</b>الذكاء الاصطناعي يوفّر وقت الكتابة… والمعلم يصنع الجودة</div>
+</section>
+
+<!-- قائمة الطلبات -->
+<section class="slide" data-stage="5" data-title="قائمة الطلبات الجاهزة" data-id="prompt">
+  <style>
+  .pr{display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:stretch;min-height:0;flex:1}
+  .prompt{background:#fff;border:2px solid var(--deep);border-radius:22px;padding:20px 28px;font-size:21px;line-height:1.55;overflow:auto;max-height:560px;cursor:text;user-select:text}
+  .prompt p{margin:0 0 6px}
+  .prompt ol{margin:4px 0 8px;padding-inline-start:30px}
+  .prompt mark{background:var(--sand2);color:#6b4d16;border-radius:6px;padding:0 6px}
+  .side{display:flex;flex-direction:column;gap:16px}
+  .cp{background:var(--coral);color:#fff;border:0;border-radius:16px;min-height:70px;font-size:26px;font-weight:800}
+  .tip{background:var(--deep);color:#fff;border-radius:18px;padding:20px 22px;font-size:22px;line-height:1.5}
+  .tip b{color:var(--sand);display:block;font-size:20px;margin-bottom:4px}
+  </style>
+  <span class="kick r" style="--i:0">انسخها واستخدمها</span>
+  <h2 class="ttl r" style="--i:1;margin-bottom:14px">قائمة الطلبات الجاهزة (البرومبت)</h2>
+  <div class="pr r" style="--i:2">
+    <div class="prompt" id="promptTxt">
+      <p>أنت خبير في تخطيط الدروس وفق بطاقة الملاحظة الصفية. أرفقت لك صورة درس <mark>[اسم الدرس]</mark> من مادة <mark>[المادة]</mark> للصف <mark>[الصف]</mark>، ومدة الحصة ٤٥ دقيقة.</p>
+      <p>خطط لي الدرس كاملاً في جدول زمني يتضمن:</p>
+      <ol>
+        <li>هدف الدرس بصياغة قابلة للقياس.</li>
+        <li>تهيئة بسؤالين يربطان بالتعلم السابق ويكشفان مستوى الطلاب.</li>
+        <li>استراتيجية تعلم نشط مسمّاة، لكل طالب فيها دور.</li>
+        <li>ثلاثة أسئلة تفكير عليا (تحليل، وحكم ورأي، وإبداع) مع الإجابة المتوقعة.</li>
+        <li>نشاط قرائي ونشاط عددي مرتبطان بالدرس، مدة كل منهما دقيقتان.</li>
+        <li>ربط الدرس بحياة الطالب، وأداة رقمية يستخدمها الطالب نفسه.</li>
+        <li>تقويم ختامي بثلاثة مستويات (أساسي، ومتوسط، ومتقدم) مع تقويم ذاتي.</li>
+        <li>عبارات تغذية راجعة تقترح التحسين.</li>
+        <li>نشاط دعم للطلاب المتعثرين، ونشاط إثرائي للمتميزين.</li>
+      </ol>
+      <p>وزّع الوقت: تهيئة ٥ دقائق، تنفيذ ٢٥ دقيقة، تقويم وتغذية راجعة ١٠ دقائق، ختام ٥ دقائق. اكتب الخطة بلغة واضحة مختصرة، واجعلها من محتوى الصورة فقط.</p>
+    </div>
+    <div class="side">
+      <button class="cp" id="copyPrompt" type="button">نسخ قائمة الطلبات</button>
+      <div class="tip"><b>قبل الإرسال</b>غيّر ما بين الأقواس الملوّنة: اسم الدرس، والمادة، والصف</div>
+      <div class="pq in"><div class="pqq"></div><span>انسخها من جوالك: صفحة المشارك</span></div>
+    </div>
+  </div>
+  <div class="msg do r" style="--i:4;margin-top:16px"><b>دورك الآن</b>صوّر درسك القادم من كتابك، والصق القائمة، وراجع الخطة</div>
+</section>
+
+<!-- ١٠ قائمة التحقق -->
+<section class="slide" data-stage="6" data-title="قائمة التحقق" data-id="check">
+  <style>
+  .clhd{display:grid;grid-template-columns:1fr 150px;gap:30px;align-items:start;margin-top:-20px}
+  .clhd .ttl{font-size:56px;margin:6px 0 12px!important}
+  .clhd .q{background:#fff;border:1px solid #ece6da;border-radius:16px;padding:8px;text-align:center;font-size:15px;color:var(--mute)}
+  .clhd .q svg{width:100%;height:auto;display:block}
+  .clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
+  .ci{display:grid;grid-template-columns:40px 1fr 30px;gap:12px;align-items:center;background:#fff;border:1px solid #ece6da;border-radius:12px;padding:8px 12px;font-size:23px;line-height:1.25;min-height:74px}
+  .ci .n{width:40px;height:40px;border-radius:12px;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:21px;font-weight:800}
+  .ci .bx{width:28px;height:28px;border:2.5px solid var(--sand);border-radius:8px}
+  .ci.hot .n{background:var(--coral);color:#fff}
+  .slide.on .ci.tick .bx{background:var(--g);border-color:var(--g);box-shadow:inset 0 0 0 5px #fff}
+  </style>
+  <div class="clhd">
+    <div><span class="kick r" style="--i:0">خذها معك</span>
+    <h2 class="ttl r" style="--i:1;margin-bottom:14px">قائمة التحقق: حصتي على البطاقة</h2></div>
+    <div class="q r" style="--i:2"><div id="qrCheck"></div>امسح لفتحها</div>
+  </div>
+  <div class="body" style="justify-content:flex-start"><div class="clist" id="clist"></div></div>
+  <div class="msg do r" style="--i:12;margin-top:14px;padding:12px 24px;font-size:27px"><b>دورك الآن</b>طبّقها على آخر حصة قدّمتها: كم بنداً من ١٧ حققت؟</div>
+</section>
+
+<!-- ١٢ ماذا بعد؟ -->
+<section class="slide" data-stage="6" data-title="ماذا بعد؟" data-id="after">
+  <style>
+  .after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .af{background:#fff;border:1px solid #ece6da;border-radius:22px;padding:36px 34px;min-height:400px;display:flex;flex-direction:column}
+  .af .w{font-size:24px;font-weight:700;color:var(--coral)}
+  .af h3{font-size:52px;color:var(--deep);margin:12px 0}
+  .af p{margin:0;font-size:31px;color:var(--mute);line-height:1.5}
+  .af .n{margin-top:auto;font-size:90px;color:var(--sand);line-height:1}
+  </style>
+  <span class="kick r" style="--i:0">ماذا بعد اللقاء؟</span>
+  <h2 class="ttl r" style="--i:1">من القاعة إلى الصف</h2>
+  <div class="body"><div class="after">
+    <div class="af r" style="--i:2"><span class="w">خلال أسبوعين</span><h3>طبّق</h3><p>نفّذ بطاقة درسك واحتفظ بشاهد من أعمال الطلاب</p><span class="n num" data-count="1">٠</span></div>
+    <div class="af r" style="--i:3"><span class="w">بعدها</span><h3>ناقش</h3><p>شارك تجربتك مع زملائك في مجتمع التعلم المهني</p><span class="n num" data-count="2">٠</span></div>
+    <div class="af r" style="--i:4"><span class="w">ثم</span><h3>قِس</h3><p>زيارة صفية تقارن حصتك اليوم بحصتك السابقة</p><span class="n num" data-count="3">٠</span></div>
+  </div></div>
+  <div class="msg r" style="--i:5"><b>الفكرة</b>التطوير لا ينتهي باللقاء… يبدأ في حصتك القادمة</div>
+</section>
+
+<!-- ١٢ الشكر والتقييم -->
+<section class="slide dark" data-stage="6" data-title="شكراً وتقييم الجلسة" data-id="thanks">
+  <style>
+  .end{display:grid;grid-template-columns:1fr 420px;gap:70px;align-items:center;flex:1}
+  .end .ttl{font-size:124px;font-weight:900;margin:10px 0 16px}
+  .end .lead{font-size:38px;color:#fff}
+  .rate{background:#fff;border-radius:28px;padding:24px;text-align:center;color:var(--ink)}
+  .rate h3{font-size:32px;color:var(--deep);margin-bottom:12px}
+  .rate .q svg{width:100%;height:auto;display:block}
+  .rate p{margin:12px 0 0;font-size:21px;color:var(--mute)}
+  .rl{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .rl span{background:rgba(216,182,122,.18);color:var(--sand);border-radius:40px;padding:8px 20px;font-size:23px;font-weight:700}
+  </style>
+  <img class="corner" src="moe-logo.png" alt="شعار وزارة التعليم">
+  <div class="end">
+    <div>
+      <span class="kick r" style="--i:0">ختام اللقاء</span>
+      <h2 class="ttl r" style="--i:1">شكراً لكم</h2>
+      <p class="lead r" style="--i:2">حصة واحدة مكتملة على البطاقة… ثم تصبح عادة</p>
+      <div class="rl r" style="--i:3"><span>قيّم نفسك من جديد</span><span>قيّم الجلسة</span><span>شاركني أفكارك التطويرية</span></div>
+    </div>
+    <div class="rate r" style="--i:2"><h3>قيّم الجلسة</h3><div class="q" id="qrPost"></div><p>وأرحّب بأفكارك التطويرية</p></div>
+  </div>
+  <div class="msg do r" style="--i:4"><b>دورك الآن</b>امسح الرمز: قيّم الجلسة، واكتب أفكارك التطويرية؛ فهي تبني اللقاء القادم</div>
+</section>
+
+</div></div>
+
+<!-- الشريط السفلي: مسار التتبع والمؤقت والأزرار -->
+<style>
+#bar{position:fixed;inset:auto 0 0 0;height:var(--barH);background:#041e21;border-top:1px solid rgba(216,182,122,.25);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:0 22px;color:#e6f1ef;z-index:10}
+#track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-self:center}
+.tk{display:flex;flex-direction:column;gap:6px;cursor:pointer;background:none;border:0;padding:4px 0;color:#9fc2bf;text-align:right}
+.tk .ln{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.tk .ln i{display:block;height:100%;width:0;background:var(--sand);transition:width .5s}
+.tk .lb{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.cur{color:#fff}.tk.cur .lb{font-weight:700}
+.tk.done .ln i{width:100%!important;background:#5e9e98}
+.ctr{display:flex;gap:8px;align-items:center}
+.b{height:46px;min-width:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b:hover{background:rgba(255,255,255,.14)}
+.b.main{background:var(--sand);color:var(--deep);border-color:var(--sand);font-weight:700}
+#pg{font-variant-numeric:tabular-nums;font-size:15px;color:#9fc2bf;min-width:60px;text-align:center}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:0 6px 0 12px;height:46px}
+.timer .tv{font-weight:800;font-size:24px;min-width:72px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
+.timer .tv.warn{color:var(--sand)}.timer .tv.over{color:#ff8a70}
+.timer .tl{font-size:12.5px;color:#9fc2bf;max-width:90px;line-height:1.2}
+.timer button{height:34px;min-width:34px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:#fff}
+.total{font-size:13px;color:#9fc2bf;text-align:center;line-height:1.2}
+.total b{display:block;color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.tk .lb{display:none}.timer .tl,.total{display:none}}
+@media(max-width:700px){#bar{grid-template-columns:1fr auto;gap:10px}#track{grid-column:1/-1;grid-row:1}:root{--barH:118px}.ctr{grid-row:2}}
+/* فهرس الشرائح */
+#ov{position:fixed;inset:0 0 var(--barH) 0;background:rgba(4,30,33,.96);z-index:9;display:none;overflow:auto;padding:30px}
+#ov.on{display:block}
+#ov h2{color:#fff;font-size:26px;margin:0 0 18px}
+#ov .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#ov button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;text-align:right;color:#fff;display:grid;gap:6px}
+#ov button b{color:var(--sand);font-size:14px}#ov button span{font-size:19px}
+#ov button.cur{border-color:var(--sand);background:rgba(216,182,122,.14)}
+</style>
+<div id="ov" role="dialog" aria-label="فهرس الشرائح"><h2>الشرائح</h2><div class="gr" id="ovg"></div></div>
+<div id="bar">
+  <div class="ctr">
+    <button class="b main" id="play" type="button" title="ابدأ العرض من البداية بملء الشاشة">▶ عرض</button>
+    <button class="b" id="ovBtn" type="button" title="فهرس الشرائح (O)">▦ الشرائح</button>
+    <button class="b" id="fsBtn" type="button" title="ملء الشاشة (F)">⛶</button>
+    <button class="b" id="liveBtn" type="button"></button>
+  </div>
+  <div id="track"></div>
+  <div class="ctr">
+    <div class="timer" title="مؤقت المحطة (T للتشغيل والإيقاف)">
+      <span class="tl" id="tl">مؤقت المحطة</span>
+      <span class="tv" id="tv">٠٦:٠٠</span>
+      <button type="button" id="tPlay" aria-label="تشغيل المؤقت">▶</button>
+      <button type="button" id="tReset" aria-label="إعادة المؤقت">↺</button>
+    </div>
+    <div class="total">الوقت الكلي<b id="tot">٠٠:٠٠</b></div>
+    <button class="b" id="prev" type="button" aria-label="السابقة">→</button>
+    <span id="pg"></span>
+    <button class="b" id="next" type="button" aria-label="التالية">←</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const mmss = s => { const a = Math.abs(s); return (s < 0 ? "+" : "") + toAr(String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0")); };
+
+// المحطات وأزمنتها
+const STAGES = [
+  { t: "الافتتاح", m: 0 },
+  { t: "أين أقف؟", m: 6, d: "تقيّم نفسك من جوالك" },
+  { t: "البطاقة", s: "ماذا يرى الزائر؟", m: 5, d: "البطاقة بلغة بسيطة" },
+  { t: "سؤال لماذا", s: "السؤال الجيد", m: 10, d: "نرفع أسئلتنا من «ما» إلى «لماذا»" },
+  { t: "القراءة والرقم", s: "يقرأ ويحسب", m: 8, d: "قراءة ورقم في كل مادة" },
+  { t: "درسي في بطاقة", m: 10, d: "خطة درسك القادم بمساعدة الذكاء الاصطناعي" },
+  { t: "قبل أن تغادر", m: 6, d: "قائمة التحقق وتقييم الجلسة" }
+];
+
+// محتوى مولّد
+$("#route").innerHTML = STAGES.slice(1).map((s, i) => `<div class="st r" style="--i:${i + 2}"><span class="n num">${toAr(i + 1)}</span><h3>${s.s || s.t}</h3><p>${s.d}</p><span class="m"><b>${toAr(s.m)}</b> دقائق</span></div>`).join("");
+const AXES = [
+  ["هل خططت جيداً؟", "الهدف مكتوب، والاستراتيجية تخدمه، والوقت موزّع", [2, 4, 5], 0],
+  ["هل شارك الجميع؟", "فرص متساوية، وتنويع يناسب كل طالب، وتحفيز", [1, 3, 6, 13, 14], 0],
+  ["هل فكّر الطالب؟", "سؤال «لماذا» و«ماذا لو»، وربط بحياته", [8, 10], 1],
+  ["هل قرأ وحسب؟", "قراءة وكتابة ونشاط عددي في الدرس", [9], 1],
+  ["هل استخدم التقنية؟", "أداة رقمية يستعملها الطالب نفسه", [7, 12], 0],
+  ["هل عرفت مستواه؟", "تقويم متنوع بمستويات، وتعليق يحسّن أداءه، ومناخ آمن", [11, 15, 16, 17], 1]
+];
+$("#axes").innerHTML = AXES.map((x, i) => `<div class="ax r ${x[3] ? "hot" : ""}" style="--i:${i + 2}"><h3>${x[0]}</h3><p>${x[1]}</p><div class="its">${x[2].map(n => `<span>${toAr(n)}</span>`).join("")}</div></div>`).join("");
+
+const D = window.LIQAA_DATA;
+const HOT = [9, 10, 15, 16, 17];
+$("#clist").innerHTML = Object.keys(D.ITEMS).map((n, i) => `<div class="ci r ${HOT.includes(+n) ? "hot" : ""}" style="--i:${3 + i * .35}"><span class="n">${toAr(n)}</span><span>${D.ITEMS[n].n}</span><span class="bx"></span></div>`).join("");
+
+// رموز QR
+const base = location.href.replace(/[^/]*([?#].*)?$/, "");
+function qr(el, url, uEl) {
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(url); q.make(); $(el).innerHTML = q.createSvgTag({ cellSize: 8, margin: 1, scalable: true }); }
+  else $(el).textContent = url;
+  if (uEl) $(uEl).textContent = url;
+}
+qr("#qrPre", base + "participant.html", "#uPre");
+document.querySelectorAll(".pqq").forEach(el => { const q = qrcode(0, "M"); q.addData(base + "participant.html"); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 6, margin: 1, scalable: true }); });
+qr("#qrPost", base + "index.html?p=post");
+qr("#qrCheck", base + "checklist.html");
+
+// الشرائح
+const slides = $$(".slide"), deck = $("#deck"), stageEl = $("#stage");
+let cur = 0;
+
+function fit() {
+  const w = stageEl.clientWidth, h = stageEl.clientHeight;
+  const s = Math.min((w - 24) / 1600, (h - 24) / 900);
+  deck.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+new ResizeObserver(fit).observe(stageEl); fit();
+
+// مسار التتبع
+const stageIdx = slides.map(s => +s.dataset.stage);
+$("#track").innerHTML = STAGES.map((s, i) => `<button class="tk" data-st="${i}" type="button"><span class="ln"><i></i></span><span class="lb">${i ? toAr(i) + ". " : ""}${s.t}</span></button>`).join("");
+$("#track").addEventListener("click", e => { const b = e.target.closest(".tk"); if (b) go(stageIdx.indexOf(+b.dataset.st)); });
+
+$("#ovg").innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}"><b>${toAr(i + 1)} · ${STAGES[stageIdx[i]].t}</b><span>${s.dataset.title}</span></button>`).join("");
+$("#ovg").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) { go(+b.dataset.i); toggleOv(false); } });
+function toggleOv(v) { $("#ov").classList.toggle("on", v ?? !$("#ov").classList.contains("on")); $$("#ovg button").forEach((b, i) => b.classList.toggle("cur", i === cur)); }
+
+// عداد الأرقام
+function countUp(slide) {
+  slide.querySelectorAll("[data-count]").forEach((el, k) => {
+    const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), dur = 1600, delay = 350 + k * 120;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = toAr(to.toFixed(dec)); return; }
+    el.textContent = toAr((0).toFixed(dec));
+    const t0 = performance.now() + delay;
+    const step = now => {
+      if (!slide.classList.contains("on")) return;
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = toAr((to * e).toFixed(dec));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove("on");
+  cur = i;
+  const s = slides[cur];
+  void s.offsetWidth;
+  s.classList.add("on");
+  countUp(s);
+  $("#pg").textContent = toAr(cur + 1) + " / " + toAr(slides.length);
+  const st = stageIdx[cur];
+  $$(".tk").forEach((b, k) => {
+    b.classList.toggle("cur", k === st); b.classList.toggle("done", k < st);
+    const idx = stageIdx.map((x, j) => x === k ? j : -1).filter(j => j >= 0);
+    const pos = idx.indexOf(cur);
+    b.querySelector("i").style.width = k === st ? ((pos + 1) / idx.length * 100) + "%" : (k < st ? "100%" : "0");
+  });
+  if (st !== timerStage) setStageTimer(st);
+  pushSlide(s.dataset.id);
+  try { history.replaceState(null, "", "#s" + (cur + 1)); } catch (e) {}
+}
+
+// المزامنة مع صفحة المشارك
+const CFG = window.LIQAA_CONFIG || {};
+let syncT = null, lastSent = "", live = /[?&]host/.test(location.search);
+function pushSlide(id) {
+  if (!live || !CFG.SCRIPT_URL || !id || id === lastSent) return;
+  clearTimeout(syncT);
+  syncT = setTimeout(() => {
+    lastSent = id;
+    fetch(CFG.SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "slide", key: CFG.SYNC_KEY || "", slide: id }) }).catch(() => { lastSent = ""; });
+  }, 500);
+}
+
+function renderLive() {
+  const b = $("#liveBtn"); if (!b) return;
+  b.classList.toggle("main", live);
+  b.textContent = live ? "● متزامن مع المشاركين" : "○ تشغيل المزامنة";
+  b.title = CFG.SCRIPT_URL ? "إرسال الشريحة الحالية إلى صفحة المشارك" : "أضف رابط الحفظ في config.js لتعمل المزامنة";
+}
+$("#liveBtn").addEventListener("click", () => { live = !live; lastSent = ""; renderLive(); if (live) pushSlide(slides[cur].dataset.id); });
+renderLive();
+
+// المؤقت
+let timerStage = -1, remain = 0, running = false, tick = null, totalSec = 0, totalOn = false;
+function setStageTimer(st) {
+  timerStage = st; remain = STAGES[st].m * 60;
+  $("#tl").textContent = st ? "مؤقت: " + STAGES[st].t : "مؤقت المحطة";
+  renderTimer();
+}
+function renderTimer() {
+  const tv = $("#tv"); tv.textContent = mmss(remain);
+  tv.classList.toggle("warn", remain <= 60 && remain > 0); tv.classList.toggle("over", remain <= 0 && STAGES[timerStage].m > 0);
+  $("#tPlay").textContent = running ? "❚❚" : "▶";
+  $("#tot").textContent = mmss(totalSec);
+}
+function runTimer(v) {
+  running = v ?? !running; if (running) totalOn = true;
+  clearInterval(tick);
+  if (running) tick = setInterval(() => { remain--; totalSec++; renderTimer(); }, 1000);
+  renderTimer();
+}
+$("#tPlay").addEventListener("click", () => runTimer());
+$("#tReset").addEventListener("click", () => { setStageTimer(timerStage); });
+
+// الأزرار
+const fs = () => { const d = document.documentElement; const p = document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.(); p?.catch?.(() => {}); };
+$("#fsBtn").addEventListener("click", fs);
+$("#play").addEventListener("click", () => { toggleOv(false); if (!document.fullscreenElement) fs(); go(0); });
+$("#ovBtn").addEventListener("click", () => toggleOv());
+$("#next").addEventListener("click", () => go(cur + 1));
+$("#prev").addEventListener("click", () => go(cur - 1));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  const k = e.key;
+  if (k === "ArrowLeft" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
+  else if (k === "ArrowRight" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+  else if (k === "Home") go(0); else if (k === "End") go(slides.length - 1);
+  else if (k === "f" || k === "F") fs();
+  else if (k === "o" || k === "O" || k === "Escape") toggleOv(k === "Escape" ? false : undefined);
+  else if (k === "t" || k === "T") runTimer();
+});
+// النقر على الشريحة ينتقل للتالية (عدا الروابط والأزرار)
+deck.addEventListener("click", e => { if (!e.target.closest("a,button,.prompt")) go(cur + 1); });
+// نسخ قائمة الطلبات
+$("#copyPrompt").addEventListener("click", async e => {
+  e.stopPropagation();
+  const txt = $("#promptTxt").innerText.trim(), b = $("#copyPrompt");
+  try { await navigator.clipboard.writeText(txt); b.textContent = "تم النسخ ✓"; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents($("#promptTxt")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "النص محدد: انسخه"; }
+  setTimeout(() => { b.textContent = "نسخ قائمة الطلبات"; }, 2500);
+});
+
+const start = parseInt((location.hash.match(/^#s(\d+)$/) || [])[1] || "1", 10) - 1;
+setStageTimer(stageIdx[Math.max(0, start)] ?? 0);
+go(isNaN(start) ? 0 : start);
+}
+</script>
+</body>
+</html>
