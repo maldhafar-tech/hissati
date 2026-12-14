@@ -106,6 +106,7 @@ h1,h2,h3{margin:0;line-height:1.2}
     <div class="card r" style="--i:2"><h3><i>١</i>أحضر معك</h3><ul>
       <li><span><b>كتابك المدرسي</b> مفتوحاً على درسك القادم</span></li>
       <li><span>جوالك مشحوناً ومتصلاً بالإنترنت: <b>كل التمارين إلكترونية</b></span></li>
+      <li><span>تطبيق ذكاء اصطناعي على جوالك يقبل الصور</span></li>
       <li><span>مشاركتك بأمثلة من حصتك الحقيقية</span></li>
     </ul></div>
     <div class="card r" style="--i:3"><h3><i>٢</i>الورشة ليست لقاءً منفصلاً</h3>
@@ -161,53 +162,6 @@ h1,h2,h3{margin:0;line-height:1.2}
   <div class="msg do r" style="--i:6"><b>دورك الآن</b>امسح الرمز مرة واحدة: يتابع جوالك العرض، ومنه تحل الأنشطة</div>
 </section>
 
-<!-- ٤ ماذا يرى الزائر؟ -->
-<section class="slide" data-stage="2" data-title="ماذا يرى الزائر؟" data-id="see">
-  <style>
-  .see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .see .card{text-align:center;padding:34px 24px}
-  .see .v{font-size:140px;line-height:1;color:var(--deep)}
-  .see h3{font-size:34px;color:var(--teal);margin-top:10px}
-  .see p{font-size:24px;color:var(--mute);margin:8px 0 0}
-  .gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
-  .gaps div{border-right:6px solid var(--coral);background:#fff;border-radius:14px;padding:22px 26px;font-size:32px;line-height:1.4}
-  .gaps small{display:block;font-size:20px;color:var(--coral);font-weight:700;margin-bottom:4px}
-  </style>
-  <span class="kick r" style="--i:0">المحطة الثانية · ٥ دقائق</span>
-  <h2 class="ttl r" style="--i:1">ماذا يرى الزائر في حصتك؟</h2>
-  <div class="body">
-    <div class="see">
-      <div class="card r" style="--i:2"><div class="v num" data-count="12">٠</div><h3>مؤشراً</h3><p>هي ما تقيسه البطاقة</p></div>
-      <div class="card r" style="--i:3"><div class="v num" data-count="17">٠</div><h3>بنداً</h3><p>يُرصد كل منها بمشاهدات واضحة</p></div>
-      <div class="card r" style="--i:4"><div class="v num" data-count="4">٠</div><h3>مستويات تقدير</h3><p>من ١ إلى ٤ لكل بند</p></div>
-    </div>
-    <div class="gaps">
-      <div class="r" style="--i:5"><small>ملاحظة شائعة</small>الهدف وبيانات الحصة غير مكتوبة</div>
-      <div class="r" style="--i:6"><small>ملاحظة شائعة</small>الأسئلة كلها تذكّر وحفظ</div>
-      <div class="r" style="--i:7"><small>ملاحظة شائعة</small>تقويم واحد لكل الطلاب</div>
-    </div>
-  </div>
-  <div class="msg r" style="--i:8"><b>الفكرة</b>البطاقة ليست غامضة: كل بند له مشاهدات يراها الزائر بعينه</div>
-</section>
-
-<!-- ٥ البطاقة بلغة بسيطة -->
-<section class="slide" data-stage="2" data-title="البطاقة بلغة بسيطة" data-id="axes">
-  <style>
-  .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .ax{background:#fff;border:1px solid #ece6da;border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:10px}
-  .ax h3{font-size:36px;color:var(--deep)}
-  .ax p{margin:0;font-size:26px;color:var(--mute);line-height:1.45}
-  .ax .its{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-  .ax .its span{min-width:44px;height:44px;padding:0 8px;border-radius:12px;background:var(--deep);color:var(--sand);display:grid;place-items:center;font-size:22px;font-weight:800}
-  .ax.hot{border:2px solid var(--coral)}
-  .ax.hot .its span{background:var(--coral);color:#fff}
-  </style>
-  <span class="kick r" style="--i:0">البطاقة بلغة بسيطة</span>
-  <h2 class="ttl r" style="--i:1">١٧ بنداً… في ستة أسئلة تسألها لنفسك</h2>
-  <div class="body"><div class="axes" id="axes"></div></div>
-  <div class="msg r" style="--i:9"><b>اليوم</b>نركّز على المحاط بالبرتقالي: التفكير، والقراءة والحساب، والتقويم</div>
-</section>
-
 <style>
 .itg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
 .itc{background:#fff;border:1px solid #ece6da;border-radius:18px;padding:18px 22px;min-height:180px;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
@@ -220,7 +174,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 </style>
 <!-- البنود ١–٦ -->
 <section class="slide" data-stage="2" data-title="البنود ١–٦" data-id="items1">
-  <span class="kick r" style="--i:0">البنود السبعة عشر · ١ من ٣</span>
+  <span class="kick r" style="--i:0">المحطة الثانية · ١٢ مؤشراً · ١٧ بنداً · ٤ مستويات تقدير · ١ من ٣</span>
   <h2 class="ttl r" style="--i:1;font-size:54px;margin-bottom:14px">كيف يظهر كل بند في حصتي؟</h2>
   <div class="body" style="justify-content:flex-start"><div class="itg" data-from="1" data-to="6"></div></div>
 </section>
@@ -378,11 +332,11 @@ h1,h2,h3{margin:0;line-height:1.2}
   <span class="kick r" style="--i:0">البنود ١ و٢ و٦ و١٦</span>
   <h2 class="ttl r" style="--i:1">كل طالب يجد مكانه في الحصة</h2>
   <div class="body"><div class="df">
-    <div class="ws r" style="--i:2"><h3>ورقة عمل واحدة… بثلاثة مستويات</h3>
+    <div class="ws r" style="--i:2"><h3>ورقة عمل واحدة… بثلاثة مستويات <small style="font-size:20px;color:var(--mute)">(مثال من الرياضيات)</small></h3>
       <div class="lv3">
-        <div class="a"><b>أساسي ★</b>أكمل الفراغ بالكلمة المناسبة من النص</div>
-        <div class="m"><b>متوسط ★★</b>رتّب الأحداث، وعلّل اختيارك</div>
-        <div class="x"><b>متقدم ★★★</b>اقترح عنواناً آخر للنص، ودافع عنه</div>
+        <div class="a"><b>أساسي ★</b>احسب: ٣٥ + ٤٨</div>
+        <div class="m"><b>متوسط ★★</b>مع أحمد ٣٥ ريالاً، وأعطاه أبوه ٤٨. كم معه الآن؟</div>
+        <div class="x"><b>متقدم ★★★</b>اكتب مسألة من حياتك ناتجها ٨٣، وحلّها</div>
       </div>
       <p>يختار الطالب نجمته، ثم يصعد درجة إن أنهى</p></div>
     <div class="wy">
@@ -394,25 +348,6 @@ h1,h2,h3{margin:0;line-height:1.2}
     </div>
   </div></div>
   <div class="msg do r" style="--i:8"><b>دورك الآن</b>اكتب سؤالاً من درسك بثلاثة مستويات</div>
-</section>
-
-<!-- الحصة المتميزة: المراحل والعناصر -->
-<section class="slide dark" data-stage="5" data-title="الحصة المتميزة: ٤ مراحل" data-id="hexa">
-  <style>
-  .phs{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:16px;align-items:start}
-  .ph{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:14px;display:grid;gap:10px}
-  .ph-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--sand);padding:2px 4px 8px}
-  .ph-h b{font-size:30px;color:var(--sand)}.ph-h span{font-size:21px;color:#cfe2e0}
-  .ph-e{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
-  .ph-e .n{width:44px;height:44px;border-radius:12px;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:800}
-  .ph-e h4{margin:0;font-size:23px;line-height:1.3;color:#fff}
-  .ph-e small{font-size:17px;color:var(--sand)}
-  </style>
-  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
-  <span class="kick r" style="--i:0">المحطة الخامسة · البنود السبعة عشر في حصة واحدة</span>
-  <h2 class="ttl r" style="--i:1;margin-bottom:14px">الحصة المتميزة: ٤ مراحل و١٠ عناصر</h2>
-  <div class="body" style="justify-content:flex-start"><div class="phs"><div class="ph r" style="--i:2"><div class="ph-h"><b>التهيئة</b><span>٥ دقائق</span></div><div class="ph-e"><span class="n">١</span><div><h4>الهدف مكتوب، والدرس في موعده من الخطة</h4><small>البند ٤ · ٥</small></div></div><div class="ph-e"><span class="n">٢</span><div><h4>سؤال يكشف المستوى ويثير الفضول</h4><small>البند ٦ · ١٣ · ١٥</small></div></div></div><div class="ph r" style="--i:3"><div class="ph-h"><b>التنفيذ</b><span>٢٥ دقيقة</span></div><div class="ph-e"><span class="n">٣</span><div><h4>نشاط تعاوني بأدوار وحوار</h4><small>البند ٣ · ١١ · ١٤</small></div></div><div class="ph-e"><span class="n">٤</span><div><h4>سؤال «لماذا» وحل مشكلة</h4><small>البند ١٠</small></div></div><div class="ph-e"><span class="n">٥</span><div><h4>الطالب يقرأ ويحسب</h4><small>البند ٩</small></div></div><div class="ph-e"><span class="n">٦</span><div><h4>ربط بالحياة ومهمة رقمية أو بحثية</h4><small>البند ٧ · ٨ · ١٢</small></div></div><div class="ph-e"><span class="n">٧</span><div><h4>ورقة عمل بمستويات: دعم وإثراء</h4><small>البند ١ · ٦</small></div></div></div><div class="ph r" style="--i:4"><div class="ph-h"><b>التقويم</b><span>١٠ دقائق</span></div><div class="ph-e"><span class="n">٨</span><div><h4>تقويم بمستويات، وذاتي، وأقران</h4><small>البند ١٥ · ١٦</small></div></div><div class="ph-e"><span class="n">٩</span><div><h4>تغذية راجعة فورية تقترح التحسين</h4><small>البند ١٧</small></div></div></div><div class="ph r" style="--i:5"><div class="ph-h"><b>الختام</b><span>٥ دقائق</span></div><div class="ph-e"><span class="n">١٠</span><div><h4>الطالب يلخّص، وواجب إلكتروني، وإشادة</h4><small>البند ٧ · ١٢ · ١٣</small></div></div></div></div></div>
-  <div class="msg do r" style="--i:7;margin-top:14px"><b>دورك الآن</b>افتح كتابك على درسك القادم، واكتب عناصره العشرة من جوالك</div>
 </section>
 
 <!-- الذكاء الاصطناعي -->
@@ -428,7 +363,7 @@ h1,h2,h3{margin:0;line-height:1.2}
   .warn span{flex:1;border:1px dashed rgba(216,182,122,.6);border-radius:14px;padding:12px 18px;font-size:23px;color:#f1e3c4}
   </style>
   <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
-  <span class="kick r" style="--i:0">الذكاء الاصطناعي يخطط معك</span>
+  <span class="kick r" style="--i:0">المحطة الخامسة · الذكاء الاصطناعي يخطط معك</span>
   <h2 class="ttl r" style="--i:1">صوّر الدرس… واحصل على خطة كاملة</h2>
   <div class="body">
     <div class="ai">
@@ -473,6 +408,25 @@ h1,h2,h3{margin:0;line-height:1.2}
     </div>
   </div>
   <div class="msg do r" style="--i:4;margin-top:16px"><b>دورك الآن</b>صوّر درسك القادم من كتابك، والصق القائمة، وراجع الخطة</div>
+</section>
+
+<!-- الحصة المتميزة: المراحل والعناصر -->
+<section class="slide dark" data-stage="5" data-title="الحصة المتميزة: ٤ مراحل" data-id="hexa">
+  <style>
+  .phs{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:16px;align-items:start}
+  .ph{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:14px;display:grid;gap:10px}
+  .ph-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--sand);padding:2px 4px 8px}
+  .ph-h b{font-size:30px;color:var(--sand)}.ph-h span{font-size:21px;color:#cfe2e0}
+  .ph-e{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+  .ph-e .n{width:44px;height:44px;border-radius:12px;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:800}
+  .ph-e h4{margin:0;font-size:23px;line-height:1.3;color:#fff}
+  .ph-e small{font-size:17px;color:var(--sand)}
+  </style>
+  <div class="pq r" style="--i:1"><div class="pqq"></div>صفحة المشارك</div>
+  <span class="kick r" style="--i:0">راجع خطتك · البنود السبعة عشر في حصة واحدة</span>
+  <h2 class="ttl r" style="--i:1;margin-bottom:14px">الحصة المتميزة: ٤ مراحل و١٠ عناصر</h2>
+  <div class="body" style="justify-content:flex-start"><div class="phs"><div class="ph r" style="--i:2"><div class="ph-h"><b>التهيئة</b><span>٥ دقائق</span></div><div class="ph-e"><span class="n">١</span><div><h4>الهدف مكتوب، والدرس في موعده من الخطة</h4><small>البند ٤ · ٥</small></div></div><div class="ph-e"><span class="n">٢</span><div><h4>سؤال يكشف المستوى ويثير الفضول</h4><small>البند ٦ · ١٣ · ١٥</small></div></div></div><div class="ph r" style="--i:3"><div class="ph-h"><b>التنفيذ</b><span>٢٥ دقيقة</span></div><div class="ph-e"><span class="n">٣</span><div><h4>نشاط تعاوني بأدوار وحوار</h4><small>البند ٣ · ١١ · ١٤</small></div></div><div class="ph-e"><span class="n">٤</span><div><h4>سؤال «لماذا» وحل مشكلة</h4><small>البند ١٠</small></div></div><div class="ph-e"><span class="n">٥</span><div><h4>الطالب يقرأ ويحسب</h4><small>البند ٩</small></div></div><div class="ph-e"><span class="n">٦</span><div><h4>ربط بالحياة ومهمة رقمية أو بحثية</h4><small>البند ٧ · ٨ · ١٢</small></div></div><div class="ph-e"><span class="n">٧</span><div><h4>ورقة عمل بمستويات: دعم وإثراء</h4><small>البند ١ · ٦</small></div></div></div><div class="ph r" style="--i:4"><div class="ph-h"><b>التقويم</b><span>١٠ دقائق</span></div><div class="ph-e"><span class="n">٨</span><div><h4>تقويم بمستويات، وذاتي، وأقران</h4><small>البند ١٥ · ١٦</small></div></div><div class="ph-e"><span class="n">٩</span><div><h4>تغذية راجعة فورية تقترح التحسين</h4><small>البند ١٧</small></div></div></div><div class="ph r" style="--i:5"><div class="ph-h"><b>الختام</b><span>٥ دقائق</span></div><div class="ph-e"><span class="n">١٠</span><div><h4>الطالب يلخّص، وواجب إلكتروني، وإشادة</h4><small>البند ٧ · ١٢ · ١٣</small></div></div></div></div></div>
+  <div class="msg do r" style="--i:7;margin-top:14px"><b>دورك الآن</b>قارن خطة الذكاء الاصطناعي بالعناصر العشرة، وأكمل الناقص من جوالك</div>
 </section>
 
 <!-- ١٠ قائمة التحقق -->
@@ -615,24 +569,16 @@ const mmss = s => { const a = Math.abs(s); return (s < 0 ? "+" : "") + toAr(Stri
 const STAGES = [
   { t: "الافتتاح", m: 0 },
   { t: "أين أقف؟", m: 6, d: "تقيّم نفسك من جوالك" },
-  { t: "البطاقة", s: "ماذا يرى الزائر؟", m: 7, d: "البنود السبعة عشر بلغة بسيطة" },
+  { t: "البنود", s: "البنود السبعة عشر", m: 7, d: "كيف يظهر كل بند في حصتي" },
   { t: "سؤال لماذا", s: "السؤال الجيد", m: 8, d: "نرفع أسئلتنا من «ما» إلى «لماذا»" },
   { t: "يقرأ ويبحث", s: "يقرأ ويحسب ويبحث", m: 9, d: "قراءة ورقم، ومهمة رقمية وبحثية" },
-  { t: "درسي في بطاقة", s: "الحصة المتميزة", m: 10, d: "الفروق الفردية، ومراحل الحصة، والذكاء الاصطناعي" },
+  { t: "درسي في بطاقة", s: "الحصة المتميزة", m: 10, d: "الفروق الفردية، ثم الذكاء الاصطناعي، ثم مراجعة الخطة" },
   { t: "قبل أن تغادر", m: 5, d: "قائمة التحقق وتقييم الجلسة" }
 ];
 
 // محتوى مولّد
 $("#route").innerHTML = STAGES.slice(1).map((s, i) => `<div class="st r" style="--i:${i + 2}"><span class="n num">${toAr(i + 1)}</span><h3>${s.s || s.t}</h3><p>${s.d}</p><span class="m"><b>${toAr(s.m)}</b> دقائق</span></div>`).join("");
-const AXES = [
-  ["هل خططت جيداً؟", "الهدف مكتوب، والاستراتيجية تخدمه، والوقت موزّع", [2, 4, 5], 0],
-  ["هل شارك الجميع؟", "فرص متساوية، وتنويع يناسب كل طالب، وتحفيز", [1, 3, 6, 13, 14], 0],
-  ["هل فكّر الطالب؟", "سؤال «لماذا» و«ماذا لو»، وربط بحياته", [8, 10], 1],
-  ["هل قرأ وحسب؟", "قراءة وكتابة ونشاط عددي في الدرس", [9], 1],
-  ["هل استخدم التقنية؟", "أداة رقمية يستعملها الطالب نفسه", [7, 12], 0],
-  ["هل عرفت مستواه؟", "تقويم متنوع بمستويات، وتعليق يحسّن أداءه، ومناخ آمن", [11, 15, 16, 17], 1]
-];
-$("#axes").innerHTML = AXES.map((x, i) => `<div class="ax r ${x[3] ? "hot" : ""}" style="--i:${i + 2}"><h3>${x[0]}</h3><p>${x[1]}</p><div class="its">${x[2].map(n => `<span>${toAr(n)}</span>`).join("")}</div></div>`).join("");
+
 
 const D = window.LIQAA_DATA;
 const HOT = [9, 10, 15, 16, 17];
