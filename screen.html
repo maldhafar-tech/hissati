@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حصتي على البطاقة | شاشة العرض</title>
+<title>الحصة المتميزة | شاشة العرض</title>
 <link rel="stylesheet" href="style.css">
 <style>
 body{background:var(--teal-d);color:#fff;min-height:100vh}
@@ -22,7 +22,7 @@ body{background:var(--teal-d);color:#fff;min-height:100vh}
 <body>
 <div class="bar">
   <img src="moe-logo.png" alt="شعار وزارة التعليم">
-  <h1>حصتي على البطاقة</h1>
+  <h1>الحصة المتميزة</h1>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="المرحلة">
     <button type="button" data-ph="pre" aria-pressed="true">القبلي</button>
@@ -113,7 +113,7 @@ let rows = [], view = "pre", demo = false;
 $("#school").innerHTML += C.SCHOOLS.map(s => `<option>${esc(s)}</option>`).join("");
 
 // الرمز
-const base = location.href.replace(/[^/]*([?#].*)?$/, "");
+const base = ((window.LIQAA_CONFIG || {}).SITE_URL || location.href.replace(/[^/]*([?#].*)?$/, "")).replace(/\/?$/, "/");
 function drawQR() {
   const url = base + "index.html" + (view === "post" ? "?p=post" : "");
   $("#qr").innerHTML = "";
