@@ -188,6 +188,10 @@ const SLIDES = [
    <button class="btn go" type="button" data-copy="prompt">نسخ قائمة الطلبات</button>
    <div class="prompt" id="promptTxt">${esc(PROMPT())}</div>
    ${todo("صوّر درسك، والصق القائمة مع الصورة، وراجع الخطة")}` },
+ { id: "example", s: 5, h: () => `<span class="kick">مثال تطبيقي · التفسير، الثالث الثانوي</span><h1>هكذا تبدو الخطة… بعد المراجعة</h1>
+   <a class="btn go" href="example-yunus.pdf">افتح الخطة وورقة العمل (PDF)</a>
+   <div class="card"><h3>ماذا صحّحنا في خطة الذكاء الاصطناعي؟</h3><ol class="list" style="margin-top:8px"><li><b>١</b><span>استدل بآية من سورة أخرى، ودليل الدرس في الآية الثالثة</span></li><li><b>٢</b><span>عدّ «السلام» من دعاء أهل الجنة، وهو في الآية تحية</span></li><li><b>٣</b><span>كتب أرقام العناصر مكان بنود البطاقة</span></li></ol></div>
+   ${idea("الذكاء الاصطناعي يكتب في دقيقة… والمعلم يراجع ويصحّح ويعتمد")}` },
  { id: "hexa", s: 5, h: () => `<span class="kick">راجع خطتك · ٤ مراحل و١٠ عناصر</span><h1>بطاقة درسي: الحصة المتميزة</h1><p>قارن خطة الذكاء الاصطناعي بالعناصر العشرة، واكتب ما ينقصها أو ما عدّلته.</p>
    ${fld("lesson","اسم الدرس","من كتابك المدرسي")}
    ${HEXA.map(x => fld(x[0], x[1], x[2], true)).join("")}

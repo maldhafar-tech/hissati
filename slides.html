@@ -410,6 +410,35 @@ h1,h2,h3{margin:0;line-height:1.2}
   <div class="msg do r" style="--i:4;margin-top:16px"><b>دورك الآن</b>صوّر درسك القادم من كتابك، والصق القائمة، وراجع الخطة</div>
 </section>
 
+<!-- مثال تطبيقي -->
+<section class="slide" data-stage="5" data-title="مثال تطبيقي" data-id="example">
+  <style>
+  .exw{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
+  .exw .pv{display:block;border:2px solid var(--deep);border-radius:16px;overflow:hidden;box-shadow:0 24px 40px -26px rgba(8,47,51,.6);background:#fff}
+  .exw .pv img{width:100%;display:block}
+  .fx{display:grid;gap:12px}
+  .fx h3{font-size:30px;color:var(--deep);margin:0 0 4px}
+  .fx div{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid #ece6da;border-right:5px solid var(--coral);border-radius:14px;padding:12px 16px;font-size:23px;line-height:1.4}
+  .fx i{font-style:normal;width:50px;height:50px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+  .exq{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;margin-top:6px;font-size:21px;color:var(--mute)}
+  .exq .qe{background:#fff;border-radius:12px;padding:6px;border:1px solid #ece6da}
+  .exq .qe svg{width:100%;height:auto;display:block}
+  </style>
+  <span class="kick r" style="--i:0">مثال تطبيقي · التفسير، الصف الثالث الثانوي</span>
+  <h2 class="ttl r" style="--i:1;margin-bottom:14px">هكذا تبدو الخطة… بعد المراجعة</h2>
+  <div class="body"><div class="exw">
+    <a class="pv r" style="--i:2" href="example-yunus.pdf" target="_blank" rel="noopener"><img src="example-yunus.jpg" alt="الصفحة الأولى من خطة درس تفسير سورة يونس"></a>
+    <div class="fx">
+      <h3 class="r" style="--i:3">ماذا صحّحنا في خطة الذكاء الاصطناعي؟</h3>
+      <div class="r" style="--i:4"><i>١</i><span>استدل بآية من سورة أخرى، ودليل الدرس في الآية الثالثة</span></div>
+      <div class="r" style="--i:5"><i>٢</i><span>عدّ «السلام» من دعاء أهل الجنة، وهو في الآية تحية</span></div>
+      <div class="r" style="--i:6"><i>٣</i><span>كتب أرقام العناصر مكان بنود البطاقة، فأضفنا الربط بالبنود</span></div>
+      <div class="exq r" style="--i:7"><div class="qe" id="qrEx"></div><span>الخطة كاملة مع ورقة العمل بثلاثة مستويات ومفتاح الإجابة (PDF)</span></div>
+    </div>
+  </div></div>
+  <div class="msg r" style="--i:8"><b>الفكرة</b>الذكاء الاصطناعي يكتب في دقيقة… والمعلم يراجع ويصحّح ويعتمد</div>
+</section>
+
 <!-- الحصة المتميزة: المراحل والعناصر -->
 <section class="slide dark" data-stage="5" data-title="الحصة المتميزة: ٤ مراحل" data-id="hexa">
   <style>
@@ -601,6 +630,7 @@ qr("#qrPre", base + "participant.html", "#uPre");
 document.querySelectorAll(".pqq").forEach(el => { const q = qrcode(0, "M"); q.addData(base + "participant.html"); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); });
 qr("#qrPost", base + "index.html?p=post");
 qr("#qrCheck", base + "checklist.html");
+qr("#qrEx", base + "example-yunus.pdf");
 
 // الشرائح
 const slides = $$(".slide"), deck = $("#deck"), stageEl = $("#stage");
