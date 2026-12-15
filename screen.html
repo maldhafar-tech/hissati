@@ -31,6 +31,7 @@ body{background:var(--teal-d);color:#fff;min-height:100vh}
   </div>
   <select id="school" aria-label="المدرسة"><option value="">كل المدارس</option></select>
   <span class="cnt"><b id="n">٠</b> استجابة</span>
+  <button class="icon" id="newS" type="button" title="تصفير الشاشة وبدء جلسة جديدة">جلسة جديدة</button>
   <button class="icon" id="fs" type="button">ملء الشاشة</button>
 </div>
 
@@ -109,6 +110,14 @@ const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
 
 let rows = [], view = "pre", demo = false;
+// الجلسة: تُعرض فقط الاستجابات التي وصلت بعد فتح الشاشة (تبقى كلها محفوظة في الجدول)
+const SK = "hissati-screen-session", SESSION_MS = 4 * 3600 * 1000;
+let all = [], sBase = null;
+const saveBase = n => { try { localStorage.setItem(SK, JSON.stringify({ n, t: Date.now() })); } catch (e) {} return n; };
+function startBase(n) {
+  try { const v = JSON.parse(localStorage.getItem(SK)); if (v && Date.now() - v.t < SESSION_MS && v.n <= n) return v.n; } catch (e) {}
+  return saveBase(n);
+}
 
 $("#school").innerHTML += C.SCHOOLS.map(s => `<option>${esc(s)}</option>`).join("");
 
@@ -130,7 +139,8 @@ document.querySelector(".seg").addEventListener("click", e => {
   const b = e.target.closest("button[data-ph]"); if (!b) return;
   view = b.dataset.ph;
   document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  drawQR(); render();
+  $("#newS").addEventListener("click", () => { if (sBase === null) return; sBase = saveBase(all.length); rows = []; render(); });
+drawQR(); render();
 });
 $("#school").addEventListener("change", render);
 $("#fs").addEventListener("click", () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.())?.catch?.(() => {}); });
@@ -211,7 +221,7 @@ async function load() {
   try {
     const r = await fetch(C.SCRIPT_URL + "?t=" + Date.now());
     const j = await r.json();
-    if (j && j.ok && Array.isArray(j.rows)) { rows = j.rows; render(); $("#status").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA"); }
+    if (j && j.ok && Array.isArray(j.rows)) { all = j.rows; if (sBase === null) sBase = startBase(all.length); rows = all.slice(sBase); render(); $("#status").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA"); }
   } catch (e) { $("#status").textContent = "تعذّر الاتصال بجدول الحفظ؛ تُعاد المحاولة تلقائياً."; }
 }
 
@@ -231,6 +241,7 @@ function makeDemo() {
 }
 $("#demo").addEventListener("click", () => { demo = !demo; rows = demo ? makeDemo() : []; $("#demo").textContent = demo ? "إيقاف المعاينة" : "معاينة ببيانات تجريبية"; render(); });
 
+$("#newS").addEventListener("click", () => { if (sBase === null) return; sBase = saveBase(all.length); rows = []; render(); });
 drawQR(); render();
 if (C.SCRIPT_URL) { load(); setInterval(load, Math.max(3, C.REFRESH_SECONDS) * 1000); }
 else { $("#status").textContent = "وضع التجربة: أضف رابط الحفظ في ملف config.js."; $("#demo").hidden = false; }

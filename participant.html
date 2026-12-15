@@ -117,7 +117,7 @@ const fld = (k, label, ph = "", area = false) => `<div class="fld"><label for="f
 
 const STAGES = ["الافتتاح", "أين أقف؟", "البنود", "سؤال لماذا", "يقرأ ويبحث", "درسي في بطاقة", "قبل أن تغادر"];
 
-const PROMPT = () => `أنت خبير في تخطيط الدروس وفق بطاقة الملاحظة الصفية (١٧ بنداً). أرفقت لك صورة درس ${store.p_lesson || "[اسم الدرس]"} من مادة ${store.p_subject || "[المادة]"} للصف ${store.p_grade || "[الصف]"}، ومدة الحصة ٤٥ دقيقة، وفي الفصل طلاب متفاوتو المستويات.
+const PROMPT = () => `أنت خبير في تخطيط الدروس وفق بطاقة الملاحظة الصفية (١٧ بنداً). أرفقت لك صورة درس [اسم الدرس] من مادة [المادة] للصف [الصف]، ومدة الحصة ٤٥ دقيقة، وفي الفصل طلاب متفاوتو المستويات.
 خطط الدرس في جدول أعمدته: المرحلة، الزمن، ما يفعله المعلم، ما يفعله الطالب، الوسيلة أو المصدر، رقم البند. وفق المراحل الآتية:
 التهيئة (٥ دقائق):
 ١. هدف قابل للقياس، واسم الاستراتيجية.
@@ -166,10 +166,7 @@ const SLIDES = [
    <div class="card"><h3>دقيقتان قراءة</h3><p>العلوم: يقرأ فقرة ويستخرج فكرتها · الإسلامية: يقرأ النص ويستنتج الحكم</p></div>
    <div class="card"><h3>ونشاط برقم</h3><p>العلوم: يقرأ جدول التجربة ويحسب الفرق · الإسلامية: يحسب مقدار الزكاة</p></div>
    <div class="card"><h3>ومهمة يبحث فيها</h3><p>بحث من مصدرين موثوقين · شريحة أو خريطة ذهنية أو اختبار على منصة مدرستي · بطاقة خطوات للتعلم الذاتي مع مفتاح إجابة</p></div>
-   ${fld("rd","نشاطي القرائي (دقيقتان)","ماذا سيقرأ الطالب؟ وماذا يستخرج؟", true)}
-   ${fld("nm","نشاطي العددي","ماذا سيحسب الطالب؟", true)}
-   ${fld("dg","مهمتي البحثية أو الرقمية","ماذا سيفعل الطالب؟ وبأي مصدر أو أداة؟", true)}
-   <p class="saved" data-saved></p>${todo("مصادر موثوقة، واستخدام آمن، وحفظ حقوق الآخرين")}` },
+   ${idea("مصادر موثوقة، واستخدام آمن، وحفظ حقوق الآخرين")}` },
  { id: "diff", s: 5, h: () => `<span class="kick">البنود ١ و٢ و٦ و١٦</span><h1>كيف نراعي الفروق الفردية؟</h1>
    <ol class="list"><li><b>١</b><span><strong>أشخّص أولاً</strong>: سؤالان في التهيئة</span></li><li><b>٢</b><span><strong>أنوّع الطريقة</strong>: أرى، وأسمع، وأعمل بيدي، ومع زميل</span></li><li><b>٣</b><span><strong>أدعم المتعثر</strong>: مثال محلول، وبطاقة مساعدة</span></li><li><b>٤</b><span><strong>أُثري المتميز</strong>: مهمة مفتوحة أو تحدٍّ</span></li><li><b>٥</b><span><strong>أراعي ذوي الإعاقة</strong>: وقت ووسيلة ومهمة مكيّفة</span></li></ol>
    <div class="card"><h3>ورقة عملي بثلاثة مستويات</h3>
@@ -180,8 +177,7 @@ const SLIDES = [
    <div class="card"><h3>تنبيهات</h3><p>تحقق من صحة المعلومات · لا تضع أسماء الطلاب أو بياناتهم · عدّل الخطة لمستوى فصلك</p></div>
    ${idea("الذكاء الاصطناعي يوفّر وقت الكتابة… والمعلم يصنع الجودة")}` },
  { id: "prompt", s: 5, h: () => `<span class="kick">انسخها واستخدمها</span><h1>قائمة الطلبات الجاهزة</h1>
-   <p>اكتب بيانات درسك فتدخل في الطلب تلقائياً، ثم انسخه.</p>
-   ${fld("p_lesson","اسم الدرس", store.lesson || "")}${fld("p_subject","المادة")}${fld("p_grade","الصف")}
+   <p>انسخ القائمة، ثم اكتب في برنامج الذكاء الاصطناعي ما بين الأقواس: اسم الدرس، والمادة، والصف.</p>
    <button class="btn go" type="button" data-copy="prompt">نسخ قائمة الطلبات</button>
    <div class="prompt" id="promptTxt">${esc(PROMPT())}</div>
    ${todo("صوّر درسك، والصق القائمة مع الصورة، وراجع الخطة")}` },
@@ -236,14 +232,13 @@ document.addEventListener("input", e => {
   const k = e.target.dataset.k; if (!k) return;
   store[k] = e.target.value.slice(0, 600);
   clearTimeout(saveT); saveT = setTimeout(() => { save(); document.querySelectorAll("[data-saved]").forEach(x => x.textContent = "حُفظ على جوالك"); }, 400);
-  if (k.startsWith("p_")) $("#promptTxt").textContent = PROMPT();
 });
 const kc = () => { const el = $("#kcount"); if (!el) return; const n = Object.keys(D.ITEMS).filter(k => store["k" + k]).length; el.innerHTML = `<span>نتيجتك</span>فعلت ${toAr(n)} من ١٧. ما لم تؤشّر عليه هو هدف حصتك القادمة`; };
 document.addEventListener("change", e => { const c = e.target.dataset.c; if (c) { store[c] = e.target.checked; save(); kc(); } });
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
   const txt = b.dataset.copy === "prompt" ? PROMPT()
-    : `بطاقة درسي: ${store.lesson || ""}\n` + HEXA.map(x => `${x[1]}: ${store[x[0]] || ""}`).join("\n") + `\nورقة العمل: ★ ${store.w1 || ""} / ★★ ${store.w2 || ""} / ★★★ ${store.w3 || ""}\nالمهمة الرقمية أو البحثية: ${store.dg || ""}`;
+    : `بطاقة درسي: ${store.lesson || ""}\n` + HEXA.map(x => `${x[1]}: ${store[x[0]] || ""}`).join("\n") + `\nورقة العمل: ★ ${store.w1 || ""} / ★★ ${store.w2 || ""} / ★★★ ${store.w3 || ""}`;
   const old = b.textContent;
   try { await navigator.clipboard.writeText(txt); b.textContent = "تم النسخ ✓"; }
   catch (err) {
