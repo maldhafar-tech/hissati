@@ -162,18 +162,15 @@ const SLIDES = [
    <div class="ex"><div class="a"><b>قبل</b>ما عاصمة المملكة؟</div><div class="z"><b>بعد</b>لماذا اختيرت الرياض عاصمة؟ اذكر سببين من الخريطة</div></div>
    ${[1,2,3].map(i => `<div class="pair"><span class="n">السؤال ${toAr(i)}</span>${fld("q"+i+"a","سؤال «ما» من كتابي")}${fld("q"+i+"b","بعد الرفع: «لماذا» أو «ماذا لو»")}</div>`).join("")}
    <p class="saved" data-saved></p>${todo("افتح كتابك وارفع ثلاثة أسئلة من درسك")}` },
- { id: "read", s: 4, h: () => `<span class="kick">المحطة الرابعة · البند ٩</span><h1>الطالب يقرأ… ويحسب</h1>
-   <div class="card"><h3>أمثلة</h3><p>العلوم: يقرأ فقرة ويستخرج فكرتها · يقرأ جدول التجربة ويحسب الفرق<br>الإسلامية: يقرأ النص ويستنتج الحكم · يحسب مقدار الزكاة</p></div>
+ { id: "read", s: 4, h: () => `<span class="kick">المحطة الرابعة · البنود ٦ و٧ و٨ و٩ و١٢</span><h1>الطالب يقرأ… ويحسب… ويبحث</h1>
+   <div class="card"><h3>دقيقتان قراءة</h3><p>العلوم: يقرأ فقرة ويستخرج فكرتها · الإسلامية: يقرأ النص ويستنتج الحكم</p></div>
+   <div class="card"><h3>ونشاط برقم</h3><p>العلوم: يقرأ جدول التجربة ويحسب الفرق · الإسلامية: يحسب مقدار الزكاة</p></div>
+   <div class="card"><h3>ومهمة يبحث فيها</h3><p>بحث من مصدرين موثوقين · شريحة أو خريطة ذهنية أو اختبار على منصة مدرستي · بطاقة خطوات للتعلم الذاتي مع مفتاح إجابة</p></div>
    ${fld("rd","نشاطي القرائي (دقيقتان)","ماذا سيقرأ الطالب؟ وماذا يستخرج؟", true)}
    ${fld("nm","نشاطي العددي","ماذا سيحسب الطالب؟", true)}
-   <p class="saved" data-saved></p>${todo("من كتابك: اكتب النشاطين لدرسك القادم")}` },
- { id: "tasks", s: 4, h: () => `<span class="kick">المحطة الرابعة · البنود ٦ و٧ و٨ و١٢</span><h1>الطالب يبحث… ويتعلم بنفسه</h1>
-   <div class="card"><h3>مهمة رقمية</h3><p>شريحة أو خريطة ذهنية تلخص الدرس · اختبار قصير على منصة مدرستي · تصوير تجربة أو شرح قصير</p></div>
-   <div class="card"><h3>نشاط بحثي</h3><p>«ابحث عن مثال من بيئتك على…» · مصدران موثوقان وثلاثة أسطر بأسلوبه · يُعرض في دقيقتين</p></div>
-   <div class="card"><h3>تعلّم ذاتي</h3><p>بطاقة خطوات ومفتاح إجابة · رمز QR لمقطع يشرح المهارة · يختار مستوى مهمته ويقيّم نفسه</p></div>
-   ${fld("dg","مهمتي الرقمية أو البحثية لدرسي القادم","ماذا سيفعل الطالب؟ وبأي مصدر أو أداة؟", true)}
+   ${fld("dg","مهمتي البحثية أو الرقمية","ماذا سيفعل الطالب؟ وبأي مصدر أو أداة؟", true)}
    <p class="saved" data-saved></p>${todo("مصادر موثوقة، واستخدام آمن، وحفظ حقوق الآخرين")}` },
- { id: "diff", s: 5, h: () => `<span class="kick">البنود ١ و٢ و٦ و١٦</span><h1>كل طالب يجد مكانه في الحصة</h1>
+ { id: "diff", s: 5, h: () => `<span class="kick">البنود ١ و٢ و٦ و١٦</span><h1>كيف نراعي الفروق الفردية؟</h1>
    <ol class="list"><li><b>١</b><span><strong>أشخّص أولاً</strong>: سؤالان في التهيئة</span></li><li><b>٢</b><span><strong>أنوّع الطريقة</strong>: أرى، وأسمع، وأعمل بيدي، ومع زميل</span></li><li><b>٣</b><span><strong>أدعم المتعثر</strong>: مثال محلول، وبطاقة مساعدة</span></li><li><b>٤</b><span><strong>أُثري المتميز</strong>: مهمة مفتوحة أو تحدٍّ</span></li><li><b>٥</b><span><strong>أراعي ذوي الإعاقة</strong>: وقت ووسيلة ومهمة مكيّفة</span></li></ol>
    <div class="card"><h3>ورقة عملي بثلاثة مستويات</h3>
    ${fld("w1","★ أساسي","سؤال مباشر من الدرس")}${fld("w2","★★ متوسط","سؤال يطلب ترتيباً أو تعليلاً")}${fld("w3","★★★ متقدم","سؤال مفتوح أو إبداعي")}</div>
@@ -210,11 +207,14 @@ const SLIDES = [
    <a class="btn go" href="index.html?p=post">قيّم الجلسة</a>${idea("حصة واحدة مكتملة على البطاقة… ثم تصبح عادة")}` }
 ];
 
-let cur = 0, follow = true, liveId = null;
+let cur = 0, follow = true, liveId = null, liveFresh = false;
+const startIdx = Math.max(0, SLIDES.findIndex(x => "#" + x.id === location.hash));
+const liveIdx = () => liveFresh ? SLIDES.findIndex(x => x.id === liveId) : -1;
+const maxIdx = () => Math.max(startIdx, liveIdx());
 $("#track").innerHTML = STAGES.map(() => "<i></i>").join("");
 
 function show(i, fromLive) {
-  cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+  cur = Math.max(0, Math.min(SLIDES.length - 1, maxIdx(), i));
   const sl = SLIDES[cur];
   const v = $("#view"); v.className = ""; void v.offsetWidth; v.className = "view";
   v.innerHTML = sl.h();
@@ -223,7 +223,11 @@ function show(i, fromLive) {
   $("#pg").textContent = `${toAr(cur + 1)} / ${toAr(SLIDES.length)}`;
   $("#back").classList.toggle("on", !follow && liveId && liveId !== sl.id);
   if (!fromLive) scrollTo(0, 0);
-  kc();
+  kc(); navState();
+}
+function navState() {
+  const n = $("#next"), stop = cur >= maxIdx();
+  n.disabled = stop; n.textContent = stop ? "ينتقل مع العرض" : "التالي";
 }
 
 // الكتابة والحفظ
@@ -252,7 +256,7 @@ document.addEventListener("click", async e => {
 
 // التنقل اليدوي يوقف المتابعة حتى يعود المعلم
 $("#prev").addEventListener("click", () => { follow = false; show(cur - 1); renderLive(); });
-$("#next").addEventListener("click", () => { follow = false; show(cur + 1); renderLive(); });
+$("#next").addEventListener("click", () => { if (cur >= maxIdx()) return; show(cur + 1); follow = SLIDES[cur].id === liveId; renderLive(); });
 $("#back").addEventListener("click", () => { follow = true; const i = SLIDES.findIndex(x => x.id === liveId); if (i >= 0) show(i); renderLive(); });
 $("#live").addEventListener("click", () => $("#back").click());
 
@@ -260,8 +264,8 @@ let online = false;
 function renderLive() {
   const b = $("#live");
   if (!C.SCRIPT_URL) { b.textContent = "تصفّح حر"; b.classList.remove("on"); return; }
-  b.textContent = follow ? (online ? "● متابع للعرض" : "جارٍ الاتصال…") : "○ عُد للعرض";
-  b.classList.toggle("on", follow && online);
+  b.textContent = follow ? (online && liveFresh ? "● متابع للعرض" : (online ? "بانتظار العرض" : "جارٍ الاتصال…")) : "○ عُد للعرض";
+  b.classList.toggle("on", follow && online && liveFresh);
   $("#back").classList.toggle("on", !follow && liveId && liveId !== SLIDES[cur].id);
 }
 
@@ -271,8 +275,10 @@ async function poll() {
   try {
     const r = await fetch(C.SCRIPT_URL + "?action=slide&t=" + Date.now());
     const j = await r.json(); online = true;
-    if (j && j.slide && j.slide !== liveId) {
-      liveId = j.slide;
+    const fresh = !!(j && j.slide && j.t && Math.abs(Date.now() - j.t) < 10 * 60 * 1000);
+    if (!fresh) { liveFresh = false; liveId = null; }
+    else if (!liveFresh || j.slide !== liveId) {
+      liveFresh = true; liveId = j.slide; navState();
       const ae = document.activeElement, typing = ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && ae.type !== "checkbox"));
       if (follow && !typing) { const i = SLIDES.findIndex(x => x.id === liveId); if (i >= 0 && i !== cur) show(i); }
       else if (follow && typing) $("#back").classList.add("on");
@@ -281,8 +287,7 @@ async function poll() {
   renderLive();
 }
 
-const start = SLIDES.findIndex(x => "#" + x.id === location.hash);
-show(start >= 0 ? start : 0);
+show(startIdx);
 renderLive();
 if (C.SCRIPT_URL) { poll(); setInterval(poll, Math.max(2, C.SYNC_SECONDS || 3) * 1000); }
 }
